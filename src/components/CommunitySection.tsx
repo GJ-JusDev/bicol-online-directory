@@ -1,75 +1,66 @@
 import Link from "next/link";
 
 const DEFAULT_BENEFITS = [
-  "Standard listing in the Bicol Online Directory under your launch category",
-  "Business name, province/town location, contact info & operating hours",
-  "Basic product/service tags & customer bookmarking (Pasalubong List)",
-  "Verified Bicol Business badge upon DTI/SEC & Mayor's Permit review",
+  "Standard listing under your category and province",
+  "Business name, location, contact details, and hours",
+  "Basic tags and bookmarking for the Pasalubong List",
+  "Verified badge after DTI/SEC and Mayor's Permit review",
 ];
 
 const PREMIUM_BENEFITS = [
-  'Priority top placement in category & province search results + "Oragon Pick" spotlight badge',
-  "Full showcase gallery (multiple photos, menu/product catalog & PHP pricing)",
-  "Direct customer inquiry, booking, and social/storefront links",
-  "Featured rotation in the Hero Spotlight & regional promo campaigns",
+  "Listed higher in category and province search results",
+  "Multiple photos, menu or product list, and PHP prices",
+  "Direct inquiry, booking, and social media links",
+  "Featured on the homepage and in regional promos",
 ];
+
+function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={`w-4 h-4 shrink-0 mt-0.5 ${className ?? "text-slate-400"}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+  );
+}
 
 export function CommunitySection() {
   return (
     <section
       aria-labelledby="community-heading"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 w-full"
+      className="bg-slate-50 border-t border-slate-200 py-12 sm:py-16 w-full"
     >
-      <div className="rounded-3xl bg-white/90 backdrop-blur-md border border-white/70 shadow-xl p-6 sm:p-8 lg:p-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#022658] px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wide text-[#FBE6BF] shadow-xs mb-4">
-            <span className="h-2 w-2 rounded-full bg-[#F5A800]" aria-hidden="true" />
-            FOR BICOLANO ENTREPRENEURS &amp; LOCAL ENTERPRISES
-          </div>
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Clean Editorial Section Header */}
+        <div className="pb-6 border-b border-slate-200">
           <h2
             id="community-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#022658] leading-tight"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f2942]"
           >
-            Be Part of Our Community — Grow Your Bicol Business Online
+            List your business
           </h2>
-
-          <p className="mt-3.5 text-sm sm:text-base text-[#022658]/80 leading-relaxed">
-            Whether you run a heritage pili shop, local restaurant, eco-resort, weaving cooperative, or artisan workshop in Albay, Camarines Sur, Sorsogon, Catanduanes, Camarines Norte, or Masbate—claim your digital storefront, reach tourists and local buyers across Region V, and get verified ahead of launch.
+          <p className="mt-1.5 text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
+            Customer accounts are free. Business owners in Albay, Camarines Sur, Sorsogon, Catanduanes, Camarines Norte, and Masbate can choose a free or paid listing.
           </p>
         </div>
 
-        {/* 2-Column Business Plan Comparison Cards */}
+        {/* 2-Column Plan Comparison Cards */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Card 1: Default Account */}
-          <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+          <div className="rounded-md bg-white border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center rounded-full bg-[#FBE6BF] px-3 py-1 text-xs font-extrabold text-[#022658]">
-                  Free Forever
-                </span>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Starter Listing
-                </span>
-              </div>
-
-              <h3 className="mt-4 text-xl sm:text-2xl font-extrabold text-[#022658]">
-                Default Account
-              </h3>
-              <p className="mt-1 text-sm text-slate-600">
-                Essential online presence to get discovered by Bicolano shoppers and travelers.
-              </p>
+              <h3 className="text-xl font-bold text-[#0f2942]">Default Account</h3>
+              <p className="mt-1 text-sm font-medium text-slate-500">Free</p>
 
               <ul className="mt-6 space-y-3">
                 {DEFAULT_BENEFITS.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <span
-                      className="mt-0.5 h-5 w-5 rounded-full bg-[#FBE6BF] text-[#022658] flex items-center justify-center shrink-0 text-xs font-extrabold"
-                      aria-hidden="true"
-                    >
-                      ✓
-                    </span>
+                    <CheckIcon className="text-slate-400" />
                     <span>{benefit}</span>
                   </li>
                 ))}
@@ -79,63 +70,47 @@ export function CommunitySection() {
             <div className="mt-8 pt-5 border-t border-slate-100">
               <Link
                 href="/pre-register?role=business&plan=default"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#022658] hover:bg-[#033478] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition"
+                className="w-full inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors"
               >
-                <span>Register Default Account</span>
-                <span aria-hidden="true">→</span>
+                Register Default Account
               </Link>
             </div>
           </div>
 
           {/* Card 2: Premium Business Account */}
-          <div className="rounded-2xl bg-[#022658] text-white ring-2 ring-[#F5A800] shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+          <div className="rounded-md bg-white border border-slate-200 border-t-2 border-t-[#0f2942] p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center rounded-full bg-[#EE7600] px-3 py-1 text-xs font-extrabold text-white">
-                  Most Popular • Early Launch Perks
-                </span>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#F5A800]">
-                  Growth Partner
-                </span>
-              </div>
-
-              <h3 className="mt-4 text-xl sm:text-2xl font-extrabold text-white">
+              <h3 className="text-xl font-bold text-[#0f2942]">
                 Premium Business Account
               </h3>
-              <p className="mt-1 text-sm text-[#FBE6BF]/90">
-                Maximum visibility, rich product catalogs, and priority spotlight placement across Region V.
+              <p className="mt-1 text-sm font-medium text-slate-500">
+                Paid plan · pricing announced at launch
               </p>
 
               <ul className="mt-6 space-y-3">
                 {PREMIUM_BENEFITS.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-100">
-                    <span
-                      className="mt-0.5 h-5 w-5 rounded-full bg-[#F5A800] text-[#022658] flex items-center justify-center shrink-0 text-xs font-extrabold"
-                      aria-hidden="true"
-                    >
-                      ✓
-                    </span>
+                  <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-700">
+                    <CheckIcon className="text-[#0f2942]" />
                     <span>{benefit}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-white/15">
+            <div className="mt-8 pt-5 border-t border-slate-100">
               <Link
                 href="/pre-register?role=business&plan=premium"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#EE7600] hover:bg-[#d96b00] px-5 py-3.5 text-sm font-bold text-white shadow-md transition"
+                className="w-full inline-flex items-center justify-center rounded-md bg-[#EE7600] hover:bg-[#d96b00] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
               >
-                <span>Apply for Premium Plan</span>
-                <span aria-hidden="true">→</span>
+                Apply for Premium Plan
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Footnote */}
-        <p className="mt-6 text-center text-xs sm:text-sm text-[#022658]/70 italic">
-          Account plans apply exclusively to Business Owner registrations. Customer accounts are always 100% free.
+        {/* Plain Non-Italic Footnote */}
+        <p className="mt-6 text-xs sm:text-sm text-slate-500">
+          These plans are for business owners only. Customer accounts are always free.
         </p>
       </div>
     </section>

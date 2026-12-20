@@ -65,7 +65,9 @@ export function PasalubongListModal({
                       {item.province}
                     </span>
                     <h2 className="text-sm font-bold text-[#022658] mt-1">{item.name}</h2>
-                    <span className="text-xs font-semibold text-[#EE7600]">{item.price}</span>
+                    <span className="text-xs font-semibold text-[#EE7600]">
+                      {item.price ?? item.category}
+                    </span>
                   </div>
                   <button
                     type="button"

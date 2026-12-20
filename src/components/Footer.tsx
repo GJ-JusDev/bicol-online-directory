@@ -11,52 +11,37 @@ export function Footer({ onSelectProvince }: FooterProps) {
   return (
     <footer
       id="provinces-section"
-      className="bg-[#022658]/95 backdrop-blur-md text-white mt-12 border-t border-white/10"
+      className="bg-[#022658] text-white border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
-          {/* Linear Brand Lockup & Partnership in Footer */}
+          {/* Brand Lockup & Partner Note */}
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <div className="h-9 w-9 shrink-0 rounded-lg bg-white p-1 flex items-center justify-center">
+              <div className="h-9 w-9 shrink-0 rounded-md bg-white p-1 flex items-center justify-center">
                 <img
                   src="/images/logo.png"
                   alt="Bicol Online Directory Logo"
                   className="h-full w-full object-contain"
                 />
               </div>
-              <span className="h-5 w-[1.5px] bg-[#F5A800]/75 shrink-0" aria-hidden="true" />
-              <span className="text-xs sm:text-sm font-extrabold tracking-tight text-white">
+              <span className="h-5 w-px bg-white/25 shrink-0" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-bold tracking-tight text-white">
                 Bicol Online Directory &amp; <span className="text-[#F5A800]">Marketplace</span>
               </span>
             </div>
-            <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Celebrating homegrown enterprises, indigenous weavers, cacao farmers, goldsmiths, and culinary artisans across Region V, Philippines.
+            <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              A directory of local makers, food shops, and businesses across all six provinces in Bicol.
             </p>
-
-            {/* Official Partnership Company: Nexbikol */}
-            <div className="mt-4 rounded-xl bg-white/10 border border-[#F5A800]/35 px-3.5 py-3">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#F5A800]">
-                Official Partner
-              </span>
-              <div className="mt-1 flex items-center justify-between gap-2">
-                <span className="text-sm font-extrabold tracking-tight text-white">
-                  Nex<span className="text-[#F5A800]">bikol</span>
-                </span>
-                <span className="rounded-full bg-[#EE7600] px-2.5 py-0.5 text-[10px] font-bold text-white">
-                  Technology &amp; Growth Partner
-                </span>
-              </div>
-              <p className="mt-1 text-[11px] text-slate-300 leading-snug">
-                Powering digital storefronts and local enterprise onboarding across Region V.
-              </p>
-            </div>
+            <p className="mt-3 text-xs text-slate-300 leading-relaxed">
+              In partnership with <strong className="text-white font-semibold">Nexbikol</strong>.
+            </p>
           </div>
 
           {/* Quick Province Filters */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5A800] mb-3">
-              Explore by Bicol Province
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F5A800] mb-3">
+              Explore by Province
             </h3>
             <div className="flex flex-wrap gap-2">
               {BICOL_PROVINCES.map((province) => (
@@ -64,7 +49,7 @@ export function Footer({ onSelectProvince }: FooterProps) {
                   key={province}
                   type="button"
                   onClick={() => onSelectProvince(province)}
-                  className="rounded-lg bg-white/10 hover:bg-[#EE7600] px-3 py-1.5 text-xs font-semibold text-[#FBE6BF] hover:text-white transition cursor-pointer"
+                  className="rounded-md bg-white/10 hover:bg-[#EE7600] px-3 py-1.5 text-xs font-medium text-slate-100 hover:text-white transition-colors cursor-pointer"
                 >
                   {province}
                 </button>
@@ -74,39 +59,34 @@ export function Footer({ onSelectProvince }: FooterProps) {
 
           {/* Contact Us */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5A800] mb-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F5A800] mb-3">
               Contact Us
             </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-200">
-              <li className="flex items-start gap-2.5">
-                <span className="text-[#F5A800] font-bold shrink-0" aria-hidden="true">✉</span>
+            <ul className="space-y-2 text-xs sm:text-sm text-slate-200">
+              <li>
                 <a
                   href="mailto:hello@bicolmarketplace.ph"
-                  className="hover:text-[#F5A800] transition break-all"
+                  className="hover:text-white transition-colors break-all"
                 >
                   hello@bicolmarketplace.ph
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-[#F5A800] font-bold shrink-0" aria-hidden="true">☎</span>
+              <li>
                 <a
                   href="tel:+639170005000"
-                  className="hover:text-[#F5A800] transition"
+                  className="hover:text-white transition-colors"
                 >
                   +63 917 000 5000
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-[#F5A800] font-bold shrink-0" aria-hidden="true">⌖</span>
-                <span className="text-slate-300">
-                  Legazpi City &amp; Naga City, Region V (Bicol), Philippines
-                </span>
+              <li className="text-slate-300">
+                Legazpi City &amp; Naga City, Bicol
               </li>
             </ul>
             <div className="mt-4">
               <Link
                 href="/pre-register?role=business"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#EE7600] hover:bg-[#d96b00] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#EE7600] hover:bg-[#d96b00] px-3.5 py-2 text-xs font-semibold text-white transition-colors"
               >
                 <span>Partner or List With Us</span>
                 <span aria-hidden="true">→</span>
@@ -117,10 +97,10 @@ export function Footer({ onSelectProvince }: FooterProps) {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <span>
-            &copy; 2026 Bicol Online Directory &amp; Marketplace — In Partnership with{" "}
+            &copy; 2026 Bicol Online Directory &amp; Marketplace · In partnership with{" "}
             <strong className="text-white font-semibold">Nexbikol</strong>.
           </span>
-          <span className="text-[#FBE6BF] font-semibold">Dios Mabalos!</span>
+          <span className="text-[#FBE6BF] font-medium">Dios Mabalos!</span>
         </div>
       </div>
     </footer>

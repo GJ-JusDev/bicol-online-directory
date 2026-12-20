@@ -41,6 +41,25 @@ html {
   }
 }
 
+@keyframes bicol-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-bicol-marquee {
+  display: flex;
+  width: max-content;
+  animation: bicol-marquee 30s linear infinite;
+}
+
+.animate-bicol-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* Native modal dialog scroll containment & backdrop */
 dialog:modal {
   overscroll-behavior: contain;

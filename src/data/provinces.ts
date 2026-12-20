@@ -2,7 +2,6 @@ import type { BicolProvince } from "@/data/products";
 
 export interface BicolProvinceInfo {
   name: BicolProvince;
-  tagline: string;
   capitalAndHubs: string[];
   specialties: string[];
   topIndustries: string[];
@@ -12,114 +11,108 @@ export interface BicolProvinceInfo {
 export const BICOL_PROVINCE_DETAILS: BicolProvinceInfo[] = [
   {
     name: "Albay",
-    tagline: "Land of Mayon & Culinary Heritage",
     capitalAndHubs: ["Legazpi City", "Daraga", "Camalig", "Tabaco", "Tiwi"],
     specialties: [
-      "Caramelized & Mazapan de Pili",
-      "Camalig Pinangat & Laing",
-      "Tiwi Red Clay Pottery",
-      "Tabaco Cutlery",
-      "Bicol Tablea",
+      "Pili",
+      "Pinangat & laing",
+      "Tiwi clay pottery",
+      "Tabaco cutlery",
+      "Tablea",
     ],
     topIndustries: [
       "Food & Delicacies",
       "Spicy & Condiments",
-      "Pottery & Handforged Crafts",
+      "Pottery & Blades",
       "Beverages & Cacao",
     ],
     overview:
-      "Anchored by the iconic Mayon Volcano, Albay is Bicol's bustling commercial and culinary center—home to centuries-old pili confectioners in Daraga, heritage pinangat kitchens in Camalig, volcanic-clay potters in Tiwi, and master bladesmiths in Tabaco.",
+      "Albay includes Legazpi City, Daraga, Camalig, Tabaco, and Tiwi. Local makers are known for pili confections, pinangat and laing jars, red clay pottery, hand-forged bolos, and stone-ground tablea.",
   },
   {
     name: "Camarines Sur",
-    tagline: "Heart of Bicol & Culinary Innovation",
     capitalAndHubs: ["Pili", "Naga City", "Iriga City", "Buhi", "Caramoan"],
     specialties: [
-      "Handiong Sili Craft Beer",
-      "Rinconada Sinantolan",
-      "Buhi Handloom Weaving",
-      "Kinalas & Local Delicacies",
+      "Sili craft beer",
+      "Sinantolan",
+      "Buhi handloom cloth",
+      "Kinalas & local snacks",
     ],
     topIndustries: [
       "Beverages & Cacao",
-      "Restaurant & Café",
-      "Handicrafts & Weaving",
-      "Agri-Products & Condiments",
+      "Restaurants & Cafes",
+      "Weaving & Crafts",
+      "Condiments",
     ],
     overview:
-      "From the vibrant pilgrimage and university city of Naga to the Rinconada towns of Iriga and Buhi, Camarines Sur blends deep-rooted Bicolano traditions with modern craft breweries, handloom textiles, and gourmet regional flavors.",
+      "Camarines Sur covers Naga City, Pili, Iriga, Buhi, and Caramoan. Shops and workshops here produce craft beer with siling labuyo, jarred sinantolan, woven textiles from Buhi, and everyday baked goods.",
   },
   {
     name: "Sorsogon",
-    tagline: "Southern Gateway & Pili Botanical Hub",
     capitalAndHubs: ["Sorsogon City", "Gubat", "Bulusan", "Matnog", "Donsol"],
     specialties: [
-      "Cold-Pressed Pili Nut Oil & Wellness Soaps",
+      "Pili nut oil & soaps",
       "Conserva",
-      "Tinutungan na Bigas",
-      "Eco-Tourism Crafts",
+      "Tinutungan na bigas",
+      "Woven crafts",
     ],
     topIndustries: [
       "Skincare & Wellness",
-      "Eco-Tourism & Resorts",
+      "Resorts & Stays",
       "Food & Delicacies",
       "Handicrafts",
     ],
     overview:
-      "Situated at the southern tip of Luzon, Sorsogon is renowned for its lush pili orchards, cold-pressed botanical skincare collectives, surfing beaches in Gubat, whale shark eco-tourism in Donsol, and heritage sweets.",
+      "At the southern end of Bicol, Sorsogon connects Sorsogon City, Gubat, Bulusan, Matnog, and Donsol. Local producers press pili oil for skincare and soaps alongside traditional rice cakes and coastal stays.",
   },
   {
     name: "Catanduanes",
-    tagline: "Abaca Capital of the Philippines",
     capitalAndHubs: ["Virac", "Bato", "Baras", "Pandan"],
     specialties: [
-      "Handwoven Abaca Bags & Homeware",
-      "Pinukpok Abaca Textiles",
-      "Fresh Seafood & Latik Delicacies",
+      "Abaca bags & homeware",
+      "Pinukpok cloth",
+      "Seafood & latik sweets",
     ],
     topIndustries: [
       "Abaca & Handicrafts",
       "Handloom Textiles",
-      "Eco-Tourism",
-      "Coastal Delicacies",
+      "Coastal Stays",
+      "Food & Delicacies",
     ],
     overview:
-      "Known as the Happy Island and the Abaca Capital of the Philippines, Catanduanes sustains generations of skilled weavers in Virac and neighboring municipalities who transform resilient Manila hemp into export-grade bags, textiles, and home decor.",
+      "Catanduanes is the main abaca-producing province in Region V. Weavers in Virac, Bato, Baras, and Pandan turn Manila hemp fiber into tote bags, mats, lampshades, and pinukpok fabric.",
   },
   {
     name: "Camarines Norte",
-    tagline: "Historic Town of Gold & Surfing Coast",
     capitalAndHubs: ["Daet", "Paracale", "Jose Panganiban", "Vinzons"],
     specialties: [
-      "Paracale Handcrafted Fine Gold Filigree",
-      "Formosa Queen Pineapple Products",
-      "Daet Local Confections",
+      "Paracale gold filigree",
+      "Formosa pineapple",
+      "Daet baked goods",
     ],
     topIndustries: [
       "Jewelry & Fine Crafts",
-      "Agri-Products",
+      "Farm Produce",
       "Food & Delicacies",
       "Coastal Tourism",
     ],
     overview:
-      "Camarines Norte pairs centuries-old goldsmithing heritage in Paracale—famous for intricate hand-twisted tambourine filigree—with sweet Formosa pineapples and laid-back surf towns along Daet's Bagasbas coast.",
+      "Camarines Norte includes Daet, Paracale, Jose Panganiban, and Vinzons. Paracale workshops make hand-twisted gold filigree jewelry, while farms around Daet grow sweet Formosa pineapples.",
   },
   {
     name: "Masbate",
-    tagline: "Rodeo Capital & Dairy Artisans",
     capitalAndHubs: ["Masbate City", "Milagros", "Aroroy", "Mandaon"],
     specialties: [
-      "Masbate Carmelado (Carabao Milk Pastillas)",
-      "Molido Sweets",
-      "Dried Fish & Ranch Dairy Goods",
+      "Caramelado pastillas",
+      "Molido sweets",
+      "Dried fish & dairy",
     ],
     topIndustries: [
       "Delicacies & Sweets",
-      "Ranch & Dairy Produce",
-      "Seafood & Coastal Goods",
-      "Eco-Tourism",
+      "Dairy & Ranch Goods",
+      "Seafood",
+      "Local Tourism",
     ],
     overview:
-      "An island province celebrated for its rolling cattle ranches and annual Rodeo Festival, Masbate is famous across Region V for slow-cooked carabao milk carmelado, sweet molido confections, and abundant coastal delicacies.",
+      "Masbate spans Masbate City, Milagros, Aroroy, and Mandaon. Dairy makers cook carabao milk into carmelado pastillas, alongside sweet potato molido and dried seafood from island ports.",
   },
 ];

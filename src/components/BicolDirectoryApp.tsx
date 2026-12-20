@@ -5,6 +5,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { BICOL_PROVINCES, INITIAL_BICOL_PRODUCTS, type BicolProduct } from "@/data/products";
 import type { BicolProvinceInfo } from "@/data/provinces";
 import { Navbar } from "@/components/Navbar";
+import { DemoListingsTicker } from "@/components/DemoListingsTicker";
 import { HeroSection } from "@/components/HeroSection";
 import { DirectoryGrid } from "@/components/DirectoryGrid";
 import { ProvincesOverviewSection } from "@/components/ProvincesOverviewSection";
@@ -90,7 +91,8 @@ export function BicolDirectoryApp() {
         item.province.toLowerCase().includes(query) ||
         item.category.toLowerCase().includes(query) ||
         item.description.toLowerCase().includes(query) ||
-        item.maker.toLowerCase().includes(query);
+        item.maker.toLowerCase().includes(query) ||
+        (item.address ? item.address.toLowerCase().includes(query) : false);
 
       return matchesCategory && matchesProvince && matchesSearch;
     });
@@ -171,7 +173,9 @@ export function BicolDirectoryApp() {
     }
     const lines = [
       "My Bicol Online Directory & Marketplace Pasalubong List:",
-      ...savedProducts.map((item) => `• ${item.name} (${item.province}) — ${item.price}`),
+      ...savedProducts.map(
+        (item) => `• ${item.name} (${item.province}) — ${item.price ?? item.category}`
+      ),
     ];
     void copyToClipboard(lines.join("\n"), "Pasalubong list copied!");
   }, [savedProducts, copyToClipboard, showToast]);
@@ -195,12 +199,23 @@ export function BicolDirectoryApp() {
         onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
       />
 
+      <DemoListingsTicker
+        onSelectDemoItem={(item) => {
+          setSelectedProvince(item.province);
+          setActiveCategory("All");
+          const grid = document.getElementById("directory-grid");
+          grid?.scrollIntoView({ behavior: "smooth" });
+          showToast(`${item.label} (demo) — showing ${item.province} listings`);
+        }}
+      />
+
       <HeroSection
         searchQuery={searchQuery}
         activeCategory={activeCategory}
         onSearchChange={setSearchQuery}
         onClearSearch={() => setSearchQuery("")}
         onSelectCategory={setActiveCategory}
+        onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
       />
 
       <DirectoryGrid

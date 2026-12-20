@@ -85,36 +85,32 @@ export function PermitUploader({
 
   return (
     <div
-      className={`rounded-2xl border p-4 transition ${
+      className={`rounded-md border p-4 transition-colors ${
         error
-          ? "border-red-400 bg-red-50/60"
+          ? "border-red-400 bg-red-50/50"
           : isRecommended
-          ? "border-[#EE7600]/60 bg-[#FBE6BF]/35"
-          : "border-slate-200 bg-white/90"
+          ? "border-[#0f2942]/40 bg-slate-50"
+          : "border-slate-200 bg-white"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2 mb-2.5">
         <div>
-          <label htmlFor={inputId} className="text-sm font-bold text-[#022658] block">
+          <label htmlFor={inputId} className="text-sm font-semibold text-[#0f2942] block">
             {doc.title}
           </label>
           <p className="text-xs text-slate-600 mt-0.5">{doc.subtitle}</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 text-xs font-medium">
           {doc.required ? (
-            <span className="rounded-full bg-[#022658] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FBE6BF]">
-              Required
-            </span>
+            <span className="text-[#0f2942]">Required</span>
           ) : (
-            <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-700">
-              Optional
-            </span>
+            <span className="text-slate-500">Optional</span>
           )}
 
           {isRecommended && (
-            <span className="rounded-full bg-[#EE7600] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-              Recommended for Food/Resto
+            <span className="text-[#EE7600] font-semibold">
+              · Recommended for Food/Resto
             </span>
           )}
         </div>
@@ -139,10 +135,10 @@ export function PermitUploader({
           }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          className={`rounded-xl border-2 border-dashed p-4 text-center transition ${
+          className={`rounded-md border border-dashed p-4 text-center transition-colors ${
             isDragging
-              ? "border-[#EE7600] bg-[#FBE6BF]/50"
-              : "border-slate-300 hover:border-[#022658]/50 bg-slate-50/70"
+              ? "border-[#EE7600] bg-slate-50"
+              : "border-slate-300 hover:border-slate-400 bg-slate-50/70"
           }`}
         >
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

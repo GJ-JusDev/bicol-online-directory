@@ -41,25 +41,27 @@ export function PreRegisterShell() {
   );
 
   return (
-    <div className="min-h-dvh flex flex-col">
+    <div className="min-h-dvh flex flex-col bg-slate-50">
       <Navbar mode="subpage" />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full">
-        <div className="mb-5">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-white/85 hover:bg-white backdrop-blur-md px-4 py-2 text-xs sm:text-sm font-bold text-[#022658] shadow-sm border border-white/70 transition"
-          >
-            <span aria-hidden="true">←</span>
-            <span>Back to Bicol Directory</span>
-          </Link>
-        </div>
+      <main className="flex-1 w-full bg-slate-50 py-10 sm:py-14">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6">
+          <div className="mb-5">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0f2942] transition-colors"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Back to directory</span>
+            </Link>
+          </div>
 
-        <PreRegistrationForm
-          initialRole={initialRole}
-          initialPlan={initialPlan}
-          onSuccessToast={showToast}
-        />
+          <PreRegistrationForm
+            initialRole={initialRole}
+            initialPlan={initialPlan}
+            onSuccessToast={showToast}
+          />
+        </div>
       </main>
 
       <Footer onSelectProvince={handleSelectProvince} />
