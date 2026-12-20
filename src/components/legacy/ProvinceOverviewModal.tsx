@@ -1,4 +1,8 @@
-"use client";
+﻿"use client";
+
+/**
+ * Legacy optional modal variant for Province Overview (superseded by /provinces/[slug]).
+ */
 
 import type { BicolProvinceInfo } from "@/data/provinces";
 import { ModalDialog } from "@/components/ModalDialog";

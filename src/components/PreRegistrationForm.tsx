@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useId, useMemo, useRef, useState, type FormEvent } from "react";
@@ -86,12 +86,12 @@ function PasswordFields({
   const strength = evaluatePasswordStrength(password);
 
   const inputBase =
-    "w-full rounded-md border bg-white px-3 py-2 pr-14 text-base sm:text-sm text-[#0f2942] placeholder-slate-400 focus:outline-none";
+    "w-full rounded-md border bg-white px-3 py-2 pr-14 text-base sm:text-sm text-primary placeholder-slate-400 focus:outline-none";
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
       <div>
-        <label htmlFor={pwId} className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+        <label htmlFor={pwId} className="block text-xs font-semibold text-primary mb-1.5">
           Password *
         </label>
         <div className="relative">
@@ -109,7 +109,7 @@ function PasswordFields({
             className={`${inputBase} ${
               passwordError
                 ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500"
-                : "border-slate-300 focus:border-[#0f2942] focus:ring-1 focus:ring-[#0f2942]"
+                : "border-slate-300 focus:border-primary focus:ring-1 focus:ring-primary"
             }`}
           />
           <button
@@ -117,7 +117,7 @@ function PasswordFields({
             onClick={() => setShowPassword((prev) => !prev)}
             aria-pressed={showPassword}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-slate-600 hover:text-[#0f2942] hover:bg-slate-100 cursor-pointer"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-slate-600 hover:text-primary hover:bg-slate-100 cursor-pointer"
           >
             {showPassword ? "Hide" : "Show"}
           </button>
@@ -149,7 +149,7 @@ function PasswordFields({
       </div>
 
       <div>
-        <label htmlFor={confirmId} className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+        <label htmlFor={confirmId} className="block text-xs font-semibold text-primary mb-1.5">
           Confirm Password *
         </label>
         <div className="relative">
@@ -167,7 +167,7 @@ function PasswordFields({
             className={`${inputBase} ${
               confirmError
                 ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500"
-                : "border-slate-300 focus:border-[#0f2942] focus:ring-1 focus:ring-[#0f2942]"
+                : "border-slate-300 focus:border-primary focus:ring-1 focus:ring-primary"
             }`}
           />
           <button
@@ -175,7 +175,7 @@ function PasswordFields({
             onClick={() => setShowConfirm((prev) => !prev)}
             aria-pressed={showConfirm}
             aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-slate-600 hover:text-[#0f2942] hover:bg-slate-100 cursor-pointer"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-slate-600 hover:text-primary hover:bg-slate-100 cursor-pointer"
           >
             {showConfirm ? "Hide" : "Show"}
           </button>
@@ -194,12 +194,14 @@ interface PreRegistrationFormProps {
   initialRole?: RegistrationRole;
   initialPlan?: BusinessAccountPlan;
   onSuccessToast?: (message: string) => void;
+  onComplete?: (confirmation: RegistrationConfirmation) => void;
 }
 
 export function PreRegistrationForm({
   initialRole = "customer",
   initialPlan = "default",
   onSuccessToast,
+  onComplete,
 }: PreRegistrationFormProps) {
   const [role, setRole] = useState<RegistrationRole>(initialRole);
   const [accountPlan, setAccountPlan] = useState<BusinessAccountPlan>(initialPlan);
@@ -409,6 +411,7 @@ export function PreRegistrationForm({
 
       setConfirmation(result);
       onSuccessToast?.(`Pre-registration submitted. Ref: ${result.referenceId}`);
+      onComplete?.(result);
     } finally {
       setIsSubmitting(false);
     }
@@ -437,10 +440,10 @@ export function PreRegistrationForm({
   };
 
   const inputStyle = (hasError: boolean) =>
-    `w-full rounded-md border bg-white px-3 py-2 text-base sm:text-sm text-[#0f2942] placeholder-slate-400 focus:outline-none ${
+    `w-full rounded-md border bg-white px-3 py-2 text-base sm:text-sm text-primary placeholder-slate-400 focus:outline-none ${
       hasError
         ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500"
-        : "border-slate-300 focus:border-[#0f2942] focus:ring-1 focus:ring-[#0f2942]"
+        : "border-slate-300 focus:border-primary focus:ring-1 focus:ring-primary"
     }`;
 
   // Application Confirmation Card
@@ -448,51 +451,51 @@ export function PreRegistrationForm({
     return (
       <section
         aria-labelledby="confirmation-heading"
-        className="rounded-md bg-white border border-slate-200 p-6 sm:p-8"
+        className="rounded-md bg-white border border-border p-6 sm:p-8"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
           <div>
             <p className="text-xs font-semibold text-slate-500">
               {confirmation.roleLabel}
               {confirmation.accountPlan ? ` · ${BUSINESS_PLAN_LABELS[confirmation.accountPlan]}` : ""}
             </p>
-            <h1 id="confirmation-heading" className="mt-1 text-2xl font-extrabold text-[#0f2942]">
+            <h1 id="confirmation-heading" className="mt-1 text-2xl font-extrabold text-primary">
               Pre-registration received
             </h1>
           </div>
 
-          <div className="rounded-md bg-slate-50 border border-slate-200 px-4 py-2.5 text-left sm:text-right shrink-0">
+          <div className="rounded-md bg-surface border border-border px-4 py-2.5 text-left sm:text-right shrink-0">
             <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               Reference ID
             </span>
-            <span className="text-base font-mono font-bold text-[#0f2942]">
+            <span className="text-base font-mono font-bold text-primary">
               {confirmation.referenceId}
             </span>
           </div>
         </div>
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-md bg-slate-50 border border-slate-200 p-4">
+          <div className="rounded-md bg-surface border border-border p-4">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Applicant</span>
-            <p className="text-sm font-bold text-[#0f2942] mt-1">{confirmation.applicantName}</p>
+            <p className="text-sm font-bold text-primary mt-1">{confirmation.applicantName}</p>
             <p className="text-xs text-slate-600 mt-1">{confirmation.email}</p>
             <p className="text-xs text-slate-600">{confirmation.mobile}</p>
           </div>
 
-          <div className="rounded-md bg-slate-50 border border-slate-200 p-4 space-y-2">
+          <div className="rounded-md bg-surface border border-border p-4 space-y-2">
             {confirmation.summaryLines.map((line) => (
               <div key={line.label}>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   {line.label}:{" "}
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-[#0f2942]">{line.value}</span>
+                <span className="text-xs sm:text-sm font-medium text-primary">{line.value}</span>
               </div>
             ))}
           </div>
         </div>
 
         {confirmation.uploadedPermits.length > 0 && (
-          <div className="mt-5 rounded-md bg-slate-50 border border-slate-200 p-4">
+          <div className="mt-5 rounded-md bg-surface border border-border p-4">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
               Submitted Business Permits ({confirmation.uploadedPermits.length})
             </h2>
@@ -500,9 +503,9 @@ export function PreRegistrationForm({
               {confirmation.uploadedPermits.map((doc) => (
                 <li
                   key={doc.title}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-white border border-slate-200 px-3 py-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-white border border-border px-3 py-2 text-xs"
                 >
-                  <span className="font-semibold text-[#0f2942]">{doc.title}</span>
+                  <span className="font-semibold text-primary">{doc.title}</span>
                   <span className="font-mono text-slate-600">{doc.fileName}</span>
                 </li>
               ))}
@@ -513,14 +516,14 @@ export function PreRegistrationForm({
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-surface px-5 py-2.5 text-sm font-semibold text-primary transition-colors"
           >
             Back to Directory
           </Link>
           <button
             type="button"
             onClick={handleRegisterAnother}
-            className="w-full sm:w-auto rounded-md bg-[#EE7600] hover:bg-[#d96b00] px-5 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+            className="w-full sm:w-auto rounded-md bg-accent hover:bg-accent-hover px-5 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
           >
             Register Another Account
           </button>
@@ -530,10 +533,10 @@ export function PreRegistrationForm({
   }
 
   return (
-    <section className="rounded-md bg-white border border-slate-200 p-6 sm:p-8">
+    <section className="rounded-md bg-white border border-border p-6 sm:p-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f2942]">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
           Pre-register
         </h1>
         <p className="mt-1.5 text-sm sm:text-base text-slate-600">
@@ -545,7 +548,7 @@ export function PreRegistrationForm({
       <div
         role="tablist"
         aria-label="Registration Account Type"
-        className="mt-6 flex items-center gap-6 border-b border-slate-200"
+        className="mt-6 flex items-center gap-6 border-b border-border"
       >
         <button
           type="button"
@@ -554,8 +557,8 @@ export function PreRegistrationForm({
           onClick={() => handleRoleSwitch("customer")}
           className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
             role === "customer"
-              ? "border-[#EE7600] text-[#0f2942]"
-              : "border-transparent text-slate-500 hover:text-[#0f2942]"
+              ? "border-accent text-primary"
+              : "border-transparent text-slate-500 hover:text-primary"
           }`}
         >
           Apply as a Customer
@@ -567,8 +570,8 @@ export function PreRegistrationForm({
           onClick={() => handleRoleSwitch("business")}
           className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-colors cursor-pointer ${
             role === "business"
-              ? "border-[#EE7600] text-[#0f2942]"
-              : "border-transparent text-slate-500 hover:text-[#0f2942]"
+              ? "border-accent text-primary"
+              : "border-transparent text-slate-500 hover:text-primary"
           }`}
         >
           Apply as a Business Owner
@@ -581,7 +584,7 @@ export function PreRegistrationForm({
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="cust-first-name" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                <label htmlFor="cust-first-name" className="block text-xs font-semibold text-primary mb-1.5">
                   First Name *
                 </label>
                 <input
@@ -603,7 +606,7 @@ export function PreRegistrationForm({
               </div>
 
               <div>
-                <label htmlFor="cust-last-name" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                <label htmlFor="cust-last-name" className="block text-xs font-semibold text-primary mb-1.5">
                   Last Name *
                 </label>
                 <input
@@ -627,7 +630,7 @@ export function PreRegistrationForm({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="cust-email" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                <label htmlFor="cust-email" className="block text-xs font-semibold text-primary mb-1.5">
                   Email Address *
                 </label>
                 <input
@@ -649,7 +652,7 @@ export function PreRegistrationForm({
               </div>
 
               <div>
-                <label htmlFor="cust-mobile" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                <label htmlFor="cust-mobile" className="block text-xs font-semibold text-primary mb-1.5">
                   Mobile Number *
                 </label>
                 <input
@@ -690,7 +693,7 @@ export function PreRegistrationForm({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="cust-province" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                <label htmlFor="cust-province" className="block text-xs font-semibold text-primary mb-1.5">
                   Home Province *
                 </label>
                 <select
@@ -709,7 +712,7 @@ export function PreRegistrationForm({
               </div>
 
               <div>
-                <label htmlFor="cust-municipality" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                <label htmlFor="cust-municipality" className="block text-xs font-semibold text-primary mb-1.5">
                   Municipality / City (Optional)
                 </label>
                 <input
@@ -725,7 +728,7 @@ export function PreRegistrationForm({
             </div>
 
             <div>
-              <span className="block text-xs font-semibold text-[#0f2942] mb-2">
+              <span className="block text-xs font-semibold text-primary mb-2">
                 Pasalubong &amp; Product Interests (Optional)
               </span>
               <div className="flex flex-wrap gap-2">
@@ -739,8 +742,8 @@ export function PreRegistrationForm({
                       onClick={() => toggleInterest(category)}
                       className={`rounded-md px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                         selected
-                          ? "border-[#0f2942] bg-[#0f2942] text-white"
-                          : "border-slate-300 bg-white hover:bg-slate-50 text-slate-700"
+                          ? "border-primary bg-primary text-white"
+                          : "border-slate-300 bg-white hover:bg-surface text-slate-700"
                       }`}
                     >
                       {selected ? `✓ ${category}` : category}
@@ -753,14 +756,14 @@ export function PreRegistrationForm({
         ) : (
           <>
             {/* Business Owner Account Credentials */}
-            <fieldset className="space-y-4 rounded-md border border-slate-200 p-4 sm:p-5">
+            <fieldset className="space-y-4 rounded-md border border-border p-4 sm:p-5">
               <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                 1. Account Credentials
               </legend>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="biz-owner" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                  <label htmlFor="biz-owner" className="block text-xs font-semibold text-primary mb-1.5">
                     Owner / Authorized Representative *
                   </label>
                   <input
@@ -782,7 +785,7 @@ export function PreRegistrationForm({
                 </div>
 
                 <div>
-                  <label htmlFor="biz-mobile" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                  <label htmlFor="biz-mobile" className="block text-xs font-semibold text-primary mb-1.5">
                     Business Contact Number *
                   </label>
                   <input
@@ -805,7 +808,7 @@ export function PreRegistrationForm({
               </div>
 
               <div>
-                <label htmlFor="biz-email" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                <label htmlFor="biz-email" className="block text-xs font-semibold text-primary mb-1.5">
                   Business Email Address *
                 </label>
                 <input
@@ -845,14 +848,14 @@ export function PreRegistrationForm({
             </fieldset>
 
             {/* Business Profile & Classification */}
-            <fieldset className="space-y-4 rounded-md border border-slate-200 p-4 sm:p-5">
+            <fieldset className="space-y-4 rounded-md border border-border p-4 sm:p-5">
               <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                 2. Business Details
               </legend>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="biz-name" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                  <label htmlFor="biz-name" className="block text-xs font-semibold text-primary mb-1.5">
                     Registered Business / Store Name *
                   </label>
                   <input
@@ -873,7 +876,7 @@ export function PreRegistrationForm({
                 </div>
 
                 <div>
-                  <label htmlFor="biz-kind" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                  <label htmlFor="biz-kind" className="block text-xs font-semibold text-primary mb-1.5">
                     Kind of Business *
                   </label>
                   <select
@@ -893,7 +896,7 @@ export function PreRegistrationForm({
               </div>
 
               <div>
-                <span className="block text-xs font-semibold text-[#0f2942] mb-2">
+                <span className="block text-xs font-semibold text-primary mb-2">
                   Sub-Type Tags ({selectedBusinessKind.label})
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -907,8 +910,8 @@ export function PreRegistrationForm({
                         onClick={() => toggleSubtype(subtype)}
                         className={`rounded-md px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                           selected
-                            ? "border-[#0f2942] bg-[#0f2942] text-white"
-                            : "border-slate-300 bg-white hover:bg-slate-50 text-slate-700"
+                            ? "border-primary bg-primary text-white"
+                            : "border-slate-300 bg-white hover:bg-surface text-slate-700"
                         }`}
                       >
                         {selected ? `✓ ${subtype}` : subtype}
@@ -920,7 +923,7 @@ export function PreRegistrationForm({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="biz-province" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                  <label htmlFor="biz-province" className="block text-xs font-semibold text-primary mb-1.5">
                     Bicol Province *
                   </label>
                   <select
@@ -939,7 +942,7 @@ export function PreRegistrationForm({
                 </div>
 
                 <div>
-                  <label htmlFor="biz-address" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                  <label htmlFor="biz-address" className="block text-xs font-semibold text-primary mb-1.5">
                     Town / Barangay &amp; Street Address *
                   </label>
                   <input
@@ -961,7 +964,7 @@ export function PreRegistrationForm({
               </div>
 
               <div>
-                <label htmlFor="biz-desc" className="block text-xs font-semibold text-[#0f2942] mb-1.5">
+                <label htmlFor="biz-desc" className="block text-xs font-semibold text-primary mb-1.5">
                   Short Business &amp; Product Description *
                 </label>
                 <textarea
@@ -988,7 +991,7 @@ export function PreRegistrationForm({
             </fieldset>
 
             {/* Business Account Plan Selector (Visible Only on Business Owner Tab) */}
-            <fieldset className="space-y-3 rounded-md border border-slate-200 p-4 sm:p-5">
+            <fieldset className="space-y-3 rounded-md border border-border p-4 sm:p-5">
               <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                 3. Select Account Plan *
               </legend>
@@ -997,13 +1000,13 @@ export function PreRegistrationForm({
                 <label
                   className={`rounded-md border p-4 cursor-pointer transition-colors flex flex-col justify-between gap-2 ${
                     accountPlan === "default"
-                      ? "border-[#0f2942] bg-slate-50 ring-1 ring-[#0f2942]"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-primary bg-surface ring-1 ring-primary"
+                      : "border-border bg-white hover:border-slate-300"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="block text-sm font-bold text-[#0f2942]">
+                      <span className="block text-sm font-bold text-primary">
                         Default Account
                       </span>
                       <span className="block text-xs font-medium text-slate-500 mt-0.5">
@@ -1016,7 +1019,7 @@ export function PreRegistrationForm({
                       value="default"
                       checked={accountPlan === "default"}
                       onChange={() => setAccountPlan("default")}
-                      className="mt-1 h-4 w-4 accent-[#0f2942] cursor-pointer"
+                      className="mt-1 h-4 w-4 accent-primary cursor-pointer"
                     />
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1025,15 +1028,15 @@ export function PreRegistrationForm({
                 </label>
 
                 <label
-                  className={`rounded-md border border-t-2 border-t-[#0f2942] p-4 cursor-pointer transition-colors flex flex-col justify-between gap-2 ${
+                  className={`rounded-md border border-t-2 border-t-primary p-4 cursor-pointer transition-colors flex flex-col justify-between gap-2 ${
                     accountPlan === "premium"
-                      ? "border-[#0f2942] bg-slate-50 ring-1 ring-[#0f2942]"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-primary bg-surface ring-1 ring-primary"
+                      : "border-border bg-white hover:border-slate-300"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="block text-sm font-bold text-[#0f2942]">
+                      <span className="block text-sm font-bold text-primary">
                         Premium Business Account
                       </span>
                       <span className="block text-xs font-medium text-slate-500 mt-0.5">
@@ -1046,7 +1049,7 @@ export function PreRegistrationForm({
                       value="premium"
                       checked={accountPlan === "premium"}
                       onChange={() => setAccountPlan("premium")}
-                      className="mt-1 h-4 w-4 accent-[#0f2942] cursor-pointer"
+                      className="mt-1 h-4 w-4 accent-primary cursor-pointer"
                     />
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
@@ -1057,7 +1060,7 @@ export function PreRegistrationForm({
             </fieldset>
 
             {/* Philippine Business Permit Verification */}
-            <fieldset className="space-y-4 rounded-md border border-slate-200 p-4 sm:p-5">
+            <fieldset className="space-y-4 rounded-md border border-border p-4 sm:p-5">
               <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                 4. Business Permit Uploads
               </legend>
@@ -1093,14 +1096,14 @@ export function PreRegistrationForm({
           </>
         )}
 
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border">
           <p className="text-xs text-slate-500">
             By submitting, you agree to our Bicol directory verification and privacy terms.
           </p>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center rounded-md bg-[#EE7600] hover:bg-[#d96b00] disabled:opacity-60 disabled:cursor-not-allowed px-6 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center rounded-md bg-accent hover:bg-accent-hover disabled:opacity-60 disabled:cursor-not-allowed px-6 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
           >
             {isSubmitting
               ? "Submitting..."

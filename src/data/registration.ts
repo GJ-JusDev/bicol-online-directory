@@ -117,7 +117,7 @@ export const PERMIT_DOCUMENTS: PermitDocumentInfo[] = [
   {
     key: "fdaSanitary",
     title: "FDA License to Operate (LTO) / Sanitary Permit",
-    subtitle: "Optional general permit — strongly recommended for Food & Restaurant enterprises",
+    subtitle: "Optional general permit. Recommended for Food & Restaurant enterprises",
     required: false,
   },
 ];

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -16,22 +16,22 @@ function SavedItemImage({ item }: { item: BicolProduct }) {
 
   if (!imgSrc || hasError) {
     return (
-      <div className="aspect-[4/3] w-full rounded-t-md bg-slate-100 border-b border-slate-100 text-slate-400 flex flex-col items-center justify-center gap-2 px-4 text-center">
-        <div className="h-10 w-10 rounded-md overflow-hidden opacity-85">
+      <div className="w-full sm:w-28 h-24 rounded-md bg-slate-100 border border-border text-slate-400 flex flex-col items-center justify-center gap-1 px-2 text-center shrink-0">
+        <div className="h-7 w-7 rounded-md overflow-hidden opacity-85">
           <CraftIcon icon={item.icon} />
         </div>
-        <span className="text-xs font-medium text-slate-500">Photo coming soon</span>
+        <span className="text-[10px] font-medium text-slate-500 leading-tight">Photo coming soon</span>
       </div>
     );
   }
 
   return (
-    <div className="aspect-[4/3] w-full overflow-hidden rounded-t-md bg-slate-100 border-b border-slate-100">
+    <div className="w-full sm:w-28 h-24 overflow-hidden rounded-md bg-slate-100 border border-border shrink-0">
       <img
         src={imgSrc}
         alt={item.bestSeller.name}
-        width={400}
-        height={300}
+        width={112}
+        height={96}
         onError={() => setHasError(true)}
         className="h-full w-full object-cover"
       />
@@ -63,7 +63,7 @@ export function PasalubongPageClient() {
       "My Bicol Pasalubong List:",
       ...savedProducts.map(
         (item) =>
-          `• ${item.bestSeller.name} — ${item.name} (${item.province}) · ${item.bestSeller.price}`
+          `• ${item.bestSeller.name}, ${item.name} (${item.province}) · ${item.bestSeller.price}`
       ),
     ];
     const text = lines.join("\n");
@@ -100,15 +100,15 @@ export function PasalubongPageClient() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-surface">
       <Navbar mode="subpage" />
 
-      <main className="flex-1 w-full bg-slate-50 py-10 sm:py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-6">
+      <main className="min-h-[calc(100vh-4rem)] w-full bg-surface/50 pt-4 pb-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-4">
             <Link
               href="/#directory-grid"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0f2942] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary transition-colors"
             >
               <span aria-hidden="true">←</span>
               <span>Back to directory</span>
@@ -116,9 +116,9 @@ export function PasalubongPageClient() {
           </div>
 
           {/* Clean Light Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-border mb-6">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f2942]">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
                 Pasalubong List
               </h1>
               <p className="mt-1 text-sm sm:text-base text-slate-600">
@@ -134,7 +134,7 @@ export function PasalubongPageClient() {
                 <button
                   type="button"
                   onClick={handleCopyList}
-                  className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0f2942] transition-colors cursor-pointer"
+                  className="rounded-md border border-slate-300 bg-white hover:bg-surface px-3.5 py-2 text-xs sm:text-sm font-semibold text-primary transition-colors cursor-pointer"
                 >
                   Copy list
                 </button>
@@ -159,7 +159,7 @@ export function PasalubongPageClient() {
                     <button
                       type="button"
                       onClick={() => setConfirmClear(false)}
-                      className="text-slate-500 hover:text-[#0f2942] cursor-pointer"
+                      className="text-slate-500 hover:text-primary cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -171,52 +171,50 @@ export function PasalubongPageClient() {
 
           {/* Saved Items Grid or Empty State */}
           {!isHydrated ? (
-            <div className="rounded-md bg-white border border-slate-200 p-8 text-center text-sm text-slate-500">
+            <div className="rounded-md bg-white border border-border p-8 text-center text-sm text-slate-500">
               Loading saved items...
             </div>
           ) : savedProducts.length === 0 ? (
-            <div className="rounded-md bg-white border border-slate-200 p-10 text-center max-w-lg mx-auto">
-              <p className="text-base font-bold text-[#0f2942]">
+            <div className="rounded-md bg-white border border-border p-10 text-center max-w-lg mx-auto">
+              <p className="text-base font-bold text-primary">
                 Your pasalubong list is empty.
               </p>
               <Link
                 href="/"
-                className="mt-5 inline-flex items-center justify-center rounded-md bg-[#0f2942] hover:bg-[#193b5c] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="mt-5 inline-flex items-center justify-center rounded-md bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white transition-colors"
               >
                 Browse products
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="flex flex-col gap-3">
               {savedProducts.map((item) => (
                 <article
                   key={item.id}
-                  className="rounded-md bg-white border border-slate-200 flex flex-col justify-between overflow-hidden"
+                  className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-md border border-border bg-white"
                 >
-                  <div>
-                    <Link href={`/stores/${item.slug}`} className="block">
-                      <SavedItemImage item={item} />
-                    </Link>
+                  <Link href={`/stores/${item.slug}`} className="w-full sm:w-auto shrink-0">
+                    <SavedItemImage item={item} />
+                  </Link>
 
-                    <div className="p-4">
-                      <p className="text-xs text-slate-500 font-medium truncate">
-                        {item.province} · {item.name}
-                      </p>
-                      <h2 className="mt-1.5 text-base font-bold text-[#0f2942] leading-snug">
-                        {item.bestSeller.name}
-                      </h2>
-                      <p className="mt-1 text-sm font-bold text-[#EE7600]">
-                        {item.bestSeller.price}
-                      </p>
-                    </div>
+                  <div className="min-w-0 flex-1 w-full">
+                    <p className="text-xs text-slate-500 truncate">
+                      {item.province} · {item.name}
+                    </p>
+                    <h2 className="mt-0.5 text-base font-semibold text-primary truncate">
+                      {item.bestSeller.name}
+                    </h2>
+                    <p className="mt-0.5 text-sm font-medium text-accent">
+                      {item.bestSeller.price}
+                    </p>
                   </div>
 
-                  <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 shrink-0">
                     <Link
                       href={`/stores/${item.slug}`}
-                      className="text-xs font-semibold text-[#0f2942] hover:text-[#EE7600] transition-colors"
+                      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-primary hover:bg-surface transition-colors"
                     >
-                      View store →
+                      View store
                     </Link>
 
                     <button
@@ -225,7 +223,7 @@ export function PasalubongPageClient() {
                         removeItem(item.id);
                         showToast(`Removed "${item.name}"`);
                       }}
-                      className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:text-red-600 transition-colors cursor-pointer"
+                      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-surface hover:text-red-600 transition-colors cursor-pointer"
                     >
                       Remove
                     </button>

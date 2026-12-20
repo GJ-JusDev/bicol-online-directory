@@ -1,4 +1,8 @@
-"use client";
+﻿"use client";
+
+/**
+ * Legacy optional modal variant for the Pasalubong List (superseded by /pasalubong-list).
+ */
 
 import type { BicolProduct } from "@/data/products";
 import { ModalDialog } from "@/components/ModalDialog";

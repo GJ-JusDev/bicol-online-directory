@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import {
@@ -84,7 +84,7 @@ export function ListBusinessModal({
       maxWidthClass="max-w-lg"
     >
       <div>
-        <div className="bg-[#022658] px-6 py-4 flex items-center justify-between text-white">
+        <div className="bg-shell px-6 py-4 flex items-center justify-between text-white">
           <div>
             <h1 id="submit-modal-title" className="text-lg font-extrabold">
               List a Bicol-Made Product
@@ -109,7 +109,7 @@ export function ListBusinessModal({
           <div>
             <label
               htmlFor="new-name"
-              className="block text-xs font-bold uppercase tracking-wider text-[#022658] mb-1"
+              className="block text-xs font-bold uppercase tracking-wider text-shell mb-1"
             >
               Product Name *
             </label>
@@ -122,7 +122,7 @@ export function ListBusinessModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Roasted Pili Brittle or Buhi Handloom Scarf"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm text-[#022658] focus:border-[#EE7600] focus:outline-none focus:ring-2 focus:ring-[#EE7600]/30"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm text-shell focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
             />
           </div>
 
@@ -130,7 +130,7 @@ export function ListBusinessModal({
             <div>
               <label
                 htmlFor="new-province"
-                className="block text-xs font-bold uppercase tracking-wider text-[#022658] mb-1"
+                className="block text-xs font-bold uppercase tracking-wider text-shell mb-1"
               >
                 Bicol Province *
               </label>
@@ -140,7 +140,7 @@ export function ListBusinessModal({
                 required
                 value={province}
                 onChange={(e) => setProvince(e.target.value as BicolProvince)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-semibold text-[#022658] focus:border-[#EE7600] focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-semibold text-shell focus:border-accent focus:outline-none"
               >
                 {BICOL_PROVINCES.map((prov) => (
                   <option key={prov} value={prov}>
@@ -152,7 +152,7 @@ export function ListBusinessModal({
             <div>
               <label
                 htmlFor="new-category"
-                className="block text-xs font-bold uppercase tracking-wider text-[#022658] mb-1"
+                className="block text-xs font-bold uppercase tracking-wider text-shell mb-1"
               >
                 Category *
               </label>
@@ -162,7 +162,7 @@ export function ListBusinessModal({
                 required
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ProductCategory)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-semibold text-[#022658] focus:border-[#EE7600] focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-semibold text-shell focus:border-accent focus:outline-none"
               >
                 {PRODUCT_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -177,7 +177,7 @@ export function ListBusinessModal({
             <div>
               <label
                 htmlFor="new-price"
-                className="block text-xs font-bold uppercase tracking-wider text-[#022658] mb-1"
+                className="block text-xs font-bold uppercase tracking-wider text-shell mb-1"
               >
                 Price Range (PHP) *
               </label>
@@ -189,13 +189,13 @@ export function ListBusinessModal({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="e.g., ₱180 – ₱350"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm text-[#022658] focus:border-[#EE7600] focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm text-shell focus:border-accent focus:outline-none"
               />
             </div>
             <div>
               <label
                 htmlFor="new-maker"
-                className="block text-xs font-bold uppercase tracking-wider text-[#022658] mb-1"
+                className="block text-xs font-bold uppercase tracking-wider text-shell mb-1"
               >
                 Maker / Town *
               </label>
@@ -207,7 +207,7 @@ export function ListBusinessModal({
                 value={maker}
                 onChange={(e) => setMaker(e.target.value)}
                 placeholder="e.g., Daraga Local Artisans"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm text-[#022658] focus:border-[#EE7600] focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm text-shell focus:border-accent focus:outline-none"
               />
             </div>
           </div>
@@ -215,7 +215,7 @@ export function ListBusinessModal({
           <div>
             <label
               htmlFor="new-desc"
-              className="block text-xs font-bold uppercase tracking-wider text-[#022658] mb-1"
+              className="block text-xs font-bold uppercase tracking-wider text-shell mb-1"
             >
               Short Description *
             </label>
@@ -227,7 +227,7 @@ export function ListBusinessModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe what makes this Bicol product special..."
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base sm:text-sm text-[#022658] focus:border-[#EE7600] focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base sm:text-sm text-shell focus:border-accent focus:outline-none"
             />
           </div>
 
@@ -235,13 +235,13 @@ export function ListBusinessModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl bg-slate-100 hover:bg-slate-200 px-4 py-2.5 text-sm font-semibold text-[#022658] cursor-pointer"
+              className="rounded-xl bg-slate-100 hover:bg-slate-200 px-4 py-2.5 text-sm font-semibold text-shell cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#EE7600] hover:bg-[#d96b00] px-5 py-2.5 text-sm font-bold text-white shadow-sm cursor-pointer"
+              className="rounded-xl bg-accent hover:bg-accent-hover px-5 py-2.5 text-sm font-bold text-white shadow-sm cursor-pointer"
             >
               Publish to Directory
             </button>

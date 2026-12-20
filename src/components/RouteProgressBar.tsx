@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -105,7 +105,7 @@ export function RouteProgressBar() {
       className="fixed top-0 inset-x-0 z-50 h-0.5 bg-transparent pointer-events-none"
     >
       <div
-        className="h-full bg-amber-500 transition-all duration-300 ease-out"
+        className="h-full bg-accent transition-all duration-300 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

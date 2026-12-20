@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
@@ -16,6 +16,7 @@ export function Navbar({
   onOpenSubmitModal,
 }: NavbarProps) {
   const isDirectory = mode === "directory";
+  const showListBusiness = Boolean(isDirectory && onOpenSubmitModal);
   const { totalCount } = useCart();
   const { savedCount } = usePasalubong();
 
@@ -39,7 +40,7 @@ export function Navbar({
   );
 
   return (
-    <header className="sticky top-0 z-40 bg-[#022658] border-b border-white/10 text-white">
+    <header className="sticky top-0 z-40 shrink-0 bg-shell border-b border-white/10 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
         {/* Brand Lockup */}
         {isDirectory ? (
@@ -64,7 +65,7 @@ export function Navbar({
         {/* Desktop Navigation Links — flat, minimal, un-pill-shaped */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-white shrink-0"
+          className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-white shrink-0"
         >
           <Link
             href={isDirectory ? "#directory-grid" : "/#directory-grid"}
@@ -100,7 +101,11 @@ export function Navbar({
           </Link>
           <Link
             href="/pre-register"
-            className="text-white hover:text-slate-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5A800] rounded"
+            className={
+              showListBusiness
+                ? "text-white hover:text-slate-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5A800] rounded whitespace-nowrap"
+                : "rounded-md bg-accent px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-accent-hover transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A800]"
+            }
           >
             Pre-Register
           </Link>
@@ -134,17 +139,21 @@ export function Navbar({
           </Link>
           <Link
             href="/pre-register"
-            className="md:hidden text-xs font-semibold px-2 py-2 rounded-md text-white hover:text-slate-200"
+            className={
+              showListBusiness
+                ? "md:hidden text-xs font-semibold px-2 py-2 rounded-md text-white hover:text-slate-200 whitespace-nowrap"
+                : "md:hidden rounded-md bg-accent px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-accent-hover transition-colors whitespace-nowrap"
+            }
           >
             Pre-Register
           </Link>
 
           {/* Primary Orange CTA Button (Directory Home Only) */}
-          {isDirectory && onOpenSubmitModal && (
+          {showListBusiness && (
             <button
               type="button"
               onClick={onOpenSubmitModal}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#EE7600] hover:bg-[#d96b00] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A800]"
+              className="inline-flex items-center gap-1.5 rounded-md bg-accent hover:bg-accent-hover px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A800]"
             >
               <span className="hidden sm:inline">List Your Business</span>
               <span className="sm:hidden">List Business</span>

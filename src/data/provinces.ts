@@ -2,6 +2,10 @@ import type { BicolProvince } from "@/data/products";
 
 export interface BicolProvinceInfo {
   name: BicolProvince;
+  slug: string;
+  psgcCode: string;
+  center: [number, number];
+  zoom: number;
   capitalAndHubs: string[];
   specialties: string[];
   topIndustries: string[];
@@ -11,6 +15,10 @@ export interface BicolProvinceInfo {
 export const BICOL_PROVINCE_DETAILS: BicolProvinceInfo[] = [
   {
     name: "Albay",
+    slug: "albay",
+    psgcCode: "050500000",
+    center: [13.1775, 123.528],
+    zoom: 10,
     capitalAndHubs: ["Legazpi City", "Daraga", "Camalig", "Tabaco", "Tiwi"],
     specialties: [
       "Pili",
@@ -30,6 +38,10 @@ export const BICOL_PROVINCE_DETAILS: BicolProvinceInfo[] = [
   },
   {
     name: "Camarines Sur",
+    slug: "camarines-sur",
+    psgcCode: "051700000",
+    center: [13.525, 123.3486],
+    zoom: 9,
     capitalAndHubs: ["Pili", "Naga City", "Iriga City", "Buhi", "Caramoan"],
     specialties: [
       "Sili craft beer",
@@ -48,6 +60,10 @@ export const BICOL_PROVINCE_DETAILS: BicolProvinceInfo[] = [
   },
   {
     name: "Sorsogon",
+    slug: "sorsogon",
+    psgcCode: "056200000",
+    center: [12.8755, 124.0],
+    zoom: 10,
     capitalAndHubs: ["Sorsogon City", "Gubat", "Bulusan", "Matnog", "Donsol"],
     specialties: [
       "Pili nut oil & soaps",
@@ -66,6 +82,10 @@ export const BICOL_PROVINCE_DETAILS: BicolProvinceInfo[] = [
   },
   {
     name: "Catanduanes",
+    slug: "catanduanes",
+    psgcCode: "052000000",
+    center: [13.8, 124.25],
+    zoom: 10,
     capitalAndHubs: ["Virac", "Bato", "Baras", "Pandan"],
     specialties: [
       "Abaca bags & homeware",
@@ -83,6 +103,10 @@ export const BICOL_PROVINCE_DETAILS: BicolProvinceInfo[] = [
   },
   {
     name: "Camarines Norte",
+    slug: "camarines-norte",
+    psgcCode: "051600000",
+    center: [14.139, 122.7633],
+    zoom: 10,
     capitalAndHubs: ["Daet", "Paracale", "Jose Panganiban", "Vinzons"],
     specialties: [
       "Paracale gold filigree",
@@ -100,6 +124,10 @@ export const BICOL_PROVINCE_DETAILS: BicolProvinceInfo[] = [
   },
   {
     name: "Masbate",
+    slug: "masbate",
+    psgcCode: "054100000",
+    center: [12.37, 123.62],
+    zoom: 9,
     capitalAndHubs: ["Masbate City", "Milagros", "Aroroy", "Mandaon"],
     specialties: [
       "Caramelado pastillas",
@@ -116,3 +144,7 @@ export const BICOL_PROVINCE_DETAILS: BicolProvinceInfo[] = [
       "Masbate spans Masbate City, Milagros, Aroroy, and Mandaon. Dairy makers cook carabao milk into carmelado pastillas, alongside sweet potato molido and dried seafood from island ports.",
   },
 ];
+
+export function getProvinceBySlug(slug: string): BicolProvinceInfo | undefined {
+  return BICOL_PROVINCE_DETAILS.find((p) => p.slug === slug);
+}

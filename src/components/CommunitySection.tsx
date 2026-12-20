@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 const DEFAULT_BENEFITS = [
   "Standard listing under your category and province",
@@ -33,14 +33,14 @@ export function CommunitySection() {
   return (
     <section
       aria-labelledby="community-heading"
-      className="bg-slate-50 border-t border-slate-200 py-12 sm:py-16 w-full"
+      className="bg-surface border-t border-border py-12 sm:py-16 w-full"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Clean Editorial Section Header */}
-        <div className="pb-6 border-b border-slate-200">
+        <div className="pb-6 border-b border-border">
           <h2
             id="community-heading"
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f2942]"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary"
           >
             List your business
           </h2>
@@ -52,9 +52,9 @@ export function CommunitySection() {
         {/* 2-Column Plan Comparison Cards */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Card 1: Default Account */}
-          <div className="rounded-md bg-white border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+          <div className="rounded-md bg-white border border-border p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <h3 className="text-xl font-bold text-[#0f2942]">Default Account</h3>
+              <h3 className="text-xl font-bold text-primary">Default Account</h3>
               <p className="mt-1 text-sm font-medium text-slate-500">Free</p>
 
               <ul className="mt-6 space-y-3">
@@ -70,7 +70,7 @@ export function CommunitySection() {
             <div className="mt-8 pt-5 border-t border-slate-100">
               <Link
                 href="/pre-register?role=business&plan=default"
-                className="w-full inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors"
+                className="w-full inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-surface px-5 py-2.5 text-sm font-semibold text-primary transition-colors"
               >
                 Register Default Account
               </Link>
@@ -78,9 +78,9 @@ export function CommunitySection() {
           </div>
 
           {/* Card 2: Premium Business Account */}
-          <div className="rounded-md bg-white border border-slate-200 border-t-2 border-t-[#0f2942] p-6 sm:p-8 flex flex-col justify-between">
+          <div className="rounded-md bg-white border border-border border-t-2 border-t-primary p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <h3 className="text-xl font-bold text-[#0f2942]">
+              <h3 className="text-xl font-bold text-primary">
                 Premium Business Account
               </h3>
               <p className="mt-1 text-sm font-medium text-slate-500">
@@ -90,7 +90,7 @@ export function CommunitySection() {
               <ul className="mt-6 space-y-3">
                 {PREMIUM_BENEFITS.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <CheckIcon className="text-[#0f2942]" />
+                    <CheckIcon className="text-primary" />
                     <span>{benefit}</span>
                   </li>
                 ))}
@@ -100,7 +100,7 @@ export function CommunitySection() {
             <div className="mt-8 pt-5 border-t border-slate-100">
               <Link
                 href="/pre-register?role=business&plan=premium"
-                className="w-full inline-flex items-center justify-center rounded-md bg-[#EE7600] hover:bg-[#d96b00] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="w-full inline-flex items-center justify-center rounded-md bg-accent hover:bg-accent-hover px-5 py-2.5 text-sm font-semibold text-white transition-colors"
               >
                 Apply for Premium Plan
               </Link>

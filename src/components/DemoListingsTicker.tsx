@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { BicolProvince } from "@/data/products";
 
@@ -29,7 +29,7 @@ export function DemoListingsTicker({ onSelectDemoItem }: DemoListingsTickerProps
     <div
       role="region"
       aria-label="Demo listings ticker"
-      className="w-full h-9 bg-[#091929] text-slate-200 border-t border-white/10 border-b border-[#022658] rounded-none overflow-hidden flex items-center"
+      className="w-full h-9 bg-[#091929] text-slate-200 border-t border-white/10 border-b border-shell rounded-none overflow-hidden flex items-center"
     >
       <div className="animate-bicol-marquee whitespace-nowrap items-center">
         {[...DEMO_TICKER_ITEMS, ...DEMO_TICKER_ITEMS].map((item, idx) => {

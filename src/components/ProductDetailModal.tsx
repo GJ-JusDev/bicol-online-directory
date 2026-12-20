@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { BicolProduct } from "@/data/products";
 import { CraftIcon } from "@/components/CraftIcon";
@@ -32,7 +32,7 @@ export function ProductDetailModal({
       {product && (
         <div>
           {/* Top Banner */}
-          <div className="bg-[#0f2942] px-5 sm:px-6 py-5 flex items-start justify-between gap-4 text-white">
+          <div className="bg-primary px-5 sm:px-6 py-5 flex items-start justify-between gap-4 text-white">
             <div className="flex items-center gap-3.5">
               <div className="h-12 w-12 shrink-0 rounded-md bg-white p-1.5 flex items-center justify-center">
                 <CraftIcon icon={product.icon} />
@@ -67,14 +67,14 @@ export function ProductDetailModal({
                     <span className="text-xs uppercase font-semibold tracking-wider text-slate-400">
                       Price Range
                     </span>
-                    <p className="text-lg font-bold text-[#EE7600]">{product.price}</p>
+                    <p className="text-lg font-bold text-accent">{product.price}</p>
                   </div>
                 ) : (
                   <div>
                     <span className="text-xs uppercase font-semibold tracking-wider text-slate-400">
                       Operating Hours
                     </span>
-                    <p className="text-sm font-semibold text-[#0f2942] mt-0.5">{formattedHours}</p>
+                    <p className="text-sm font-semibold text-primary mt-0.5">{formattedHours}</p>
                   </div>
                 )}
 
@@ -83,7 +83,7 @@ export function ProductDetailModal({
                     <span className="text-xs uppercase font-semibold tracking-wider text-slate-400">
                       Rating
                     </span>
-                    <p className="text-sm font-bold text-[#0f2942]">
+                    <p className="text-sm font-bold text-primary">
                       ★ {product.rating} / 5.0
                     </p>
                   </div>
@@ -99,17 +99,17 @@ export function ProductDetailModal({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div className="rounded-md bg-slate-50 border border-slate-200 p-3.5">
+              <div className="rounded-md bg-surface border border-border p-3.5">
                 <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   {product.address ? "Business" : "Maker / Origin"}
                 </span>
-                <p className="mt-1 text-xs sm:text-sm font-medium text-[#0f2942]">{product.maker}</p>
+                <p className="mt-1 text-xs sm:text-sm font-medium text-primary">{product.maker}</p>
               </div>
-              <div className="rounded-md bg-slate-50 border border-slate-200 p-3.5">
+              <div className="rounded-md bg-surface border border-border p-3.5">
                 <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   {product.address ? "Address" : "Where to Buy"}
                 </span>
-                <p className="mt-1 text-xs sm:text-sm font-medium text-[#0f2942]">
+                <p className="mt-1 text-xs sm:text-sm font-medium text-primary">
                   {product.address ?? product.whereToBuy}
                 </p>
               </div>
@@ -122,8 +122,8 @@ export function ProductDetailModal({
                 onClick={() => onToggleSave(product.id)}
                 className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition cursor-pointer ${
                   isSaved
-                    ? "bg-[#FBE6BF] hover:bg-[#f7dba6] text-[#0f2942]"
-                    : "bg-[#EE7600] hover:bg-[#d96b00] text-white"
+                    ? "bg-[#FBE6BF] hover:bg-[#f7dba6] text-primary"
+                    : "bg-accent hover:bg-accent-hover text-white"
                 }`}
               >
                 {isSaved ? "✓ Saved in Pasalubong List" : "Save to Pasalubong List"}
@@ -131,7 +131,7 @@ export function ProductDetailModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full sm:w-auto rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-medium text-[#0f2942] transition cursor-pointer"
+                className="w-full sm:w-auto rounded-md border border-slate-300 bg-white hover:bg-surface px-5 py-2.5 text-sm font-medium text-primary transition cursor-pointer"
               >
                 Close
               </button>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
@@ -66,7 +66,7 @@ function ProductCardImage({ item }: { item: BicolProduct }) {
     <div className="aspect-[4/3] w-full overflow-hidden rounded-t-md bg-slate-100 border-b border-slate-100">
       <img
         src={imgSrc}
-        alt={`${item.bestSeller.name} — ${item.name}`}
+        alt={`${item.bestSeller.name}, ${item.name}`}
         width={400}
         height={300}
         onError={() => setHasError(true)}
@@ -110,11 +110,11 @@ function StoreCard({
   };
 
   return (
-    <article className="group flex h-full flex-col rounded-md border border-slate-200 hover:border-slate-300 bg-white overflow-hidden transition-colors">
+    <article className="group flex h-full flex-col rounded-md border border-border hover:border-slate-300 bg-white overflow-hidden transition-colors">
       {/* Cropped Image Preview -> Links to Store */}
       <Link
         href={storeHref}
-        className="block shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942]"
+        className="block shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <ProductCardImage item={item} />
       </Link>
@@ -128,7 +128,7 @@ function StoreCard({
             </span>
             {item.rating && (
               <span className="inline-flex items-center gap-1 shrink-0 font-medium text-slate-700">
-                <span className="text-[#EE7600]" aria-hidden="true">
+                <span className="text-accent" aria-hidden="true">
                   ★
                 </span>
                 {item.rating}
@@ -136,10 +136,10 @@ function StoreCard({
             )}
           </div>
 
-          <h3 className="mt-2 text-base font-bold text-[#0f2942] group-hover:text-[#EE7600] transition-colors leading-snug line-clamp-2 min-h-[2.75rem]">
+          <h3 className="mt-2 text-base font-bold text-primary group-hover:text-accent transition-colors leading-snug line-clamp-2 min-h-[2.75rem]">
             <Link
               href={storeHref}
-              className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942] rounded"
+              className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
             >
               {item.name}
             </Link>
@@ -156,16 +156,16 @@ function StoreCard({
         <div className="mt-auto pt-3">
           <Link
             href={storeHref}
-            className="block rounded-md bg-slate-50 hover:bg-slate-100 border border-slate-200 p-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942]"
+            className="block rounded-md bg-surface hover:bg-slate-100 border border-border p-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span className="block text-[11px] font-medium text-slate-500">
               Best seller
             </span>
             <div className="mt-0.5 flex items-baseline justify-between gap-2">
-              <span className="min-w-0 flex-1 text-xs font-semibold text-[#0f2942] truncate">
+              <span className="min-w-0 flex-1 text-xs font-semibold text-primary truncate">
                 {item.bestSeller.name}
               </span>
-              <span className="text-xs font-bold text-[#EE7600] shrink-0">
+              <span className="text-xs font-bold text-accent shrink-0">
                 {item.bestSeller.price}
               </span>
             </div>
@@ -174,7 +174,7 @@ function StoreCard({
           <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
             <Link
               href={`/stores/${item.slug}`}
-              className="text-xs font-semibold text-[#0f2942] hover:text-[#EE7600] transition-colors"
+              className="text-xs font-semibold text-primary hover:text-accent transition-colors"
             >
               View store →
             </Link>
@@ -185,10 +185,10 @@ function StoreCard({
                 onClick={handleCopyLink}
                 aria-label={copied ? `Copied link for ${item.bestSeller.name}` : `Copy link for ${item.bestSeller.name}`}
                 title={copied ? "Copied" : "Copy link"}
-                className={`rounded-md p-2 border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942] ${
+                className={`rounded-md p-2 border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   copied
                     ? "bg-slate-100 border-slate-300 text-emerald-700"
-                    : "bg-white border-slate-200 text-slate-500 hover:text-[#0f2942] hover:border-slate-300"
+                    : "bg-white border-border text-slate-500 hover:text-primary hover:border-slate-300"
                 }`}
               >
                 {copied ? (
@@ -207,7 +207,7 @@ function StoreCard({
                 onClick={handleShareFacebook}
                 aria-label={`Share ${item.bestSeller.name} on Facebook`}
                 title="Share on Facebook"
-                className="rounded-md p-2 border border-slate-200 bg-white text-slate-500 hover:text-[#0f2942] hover:border-slate-300 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942]"
+                className="rounded-md p-2 border border-border bg-white text-slate-500 hover:text-primary hover:border-slate-300 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
@@ -226,10 +226,10 @@ function StoreCard({
                     : `Bookmark ${item.name}`
                 }
                 aria-pressed={isSaved}
-                className={`rounded-md p-2 border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942] ${
+                className={`rounded-md p-2 border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isSaved
-                    ? "bg-[#FBE6BF] border-[#F5A800] text-[#EE7600]"
-                    : "bg-white border-slate-200 text-slate-500 hover:text-[#0f2942] hover:border-slate-300"
+                    ? "bg-[#FBE6BF] border-[#F5A800] text-accent"
+                    : "bg-white border-border text-slate-500 hover:text-primary hover:border-slate-300"
                 }`}
               >
                 <svg
@@ -306,14 +306,14 @@ export function DirectoryGrid({
   return (
     <main
       id="directory-grid"
-      className="bg-slate-50 border-t border-slate-200 py-12 sm:py-16 flex-1 w-full scroll-mt-16"
+      className="bg-surface border-t border-border py-12 sm:py-16 flex-1 w-full scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Shared Top Bar */}
-        <div className="pb-6 border-b border-slate-200 mb-10">
+        <div className="pb-6 border-b border-border mb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f2942]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
                 Products &amp; Businesses in Bicol
               </h2>
               <p className="text-sm text-slate-600 mt-1" aria-live="polite">
@@ -333,7 +333,7 @@ export function DirectoryGrid({
                 id="province-select"
                 value={selectedProvince}
                 onChange={(e) => onProvinceChange(e.target.value)}
-                className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-[#0f2942] focus:border-[#0f2942] focus:outline-none focus:ring-2 focus:ring-[#0f2942]/15 cursor-pointer"
+                className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 cursor-pointer"
               >
                 <option value="All">All Bicol Provinces (6)</option>
                 {BICOL_PROVINCES.map((province) => (
@@ -347,28 +347,28 @@ export function DirectoryGrid({
 
           {/* Quick Anchor Links */}
           <nav aria-label="Directory sections" className="mt-4 flex items-center gap-5 text-sm font-medium">
-            <a href="#food" className="text-slate-600 hover:text-[#0f2942] transition-colors">
+            <a href="#food" className="text-slate-600 hover:text-primary transition-colors">
               Food
             </a>
-            <a href="#places" className="text-slate-600 hover:text-[#0f2942] transition-colors">
+            <a href="#places" className="text-slate-600 hover:text-primary transition-colors">
               Places
             </a>
-            <a href="#hotels" className="text-slate-600 hover:text-[#0f2942] transition-colors">
+            <a href="#hotels" className="text-slate-600 hover:text-primary transition-colors">
               Hotels
             </a>
           </nav>
         </div>
 
         {products.length === 0 ? (
-          <div className="rounded-md bg-white border border-slate-200 p-10 text-center my-4">
-            <h3 className="text-lg font-bold text-[#0f2942]">No matching listings found</h3>
+          <div className="rounded-md bg-white border border-border p-10 text-center my-4">
+            <h3 className="text-lg font-bold text-primary">No matching listings found</h3>
             <p className="text-sm text-slate-600 mt-1 max-w-md mx-auto">
               Try changing your search term, picking another category, or viewing all six provinces.
             </p>
             <button
               type="button"
               onClick={onResetFilters}
-              className="mt-5 rounded-md bg-[#EE7600] hover:bg-[#d96b00] px-4 py-2 text-sm font-semibold text-white transition-colors cursor-pointer"
+              className="mt-5 rounded-md bg-accent hover:bg-accent-hover px-4 py-2 text-sm font-semibold text-white transition-colors cursor-pointer"
             >
               Reset All Filters
             </button>
@@ -378,7 +378,7 @@ export function DirectoryGrid({
             {/* SECTION 1: FOOD */}
             <section id="food" aria-labelledby="food-heading" className="scroll-mt-20">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 id="food-heading" className="text-xl sm:text-2xl font-bold text-[#0f2942]">
+                <h3 id="food-heading" className="text-xl sm:text-2xl font-bold text-primary">
                   Food
                 </h3>
                 <span className="text-xs font-medium text-slate-500">
@@ -402,8 +402,8 @@ export function DirectoryGrid({
                       }}
                       className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         isActive
-                          ? "border-[#0f2942] bg-[#0f2942] text-white"
-                          : "border-slate-300 bg-white hover:bg-slate-50 text-[#0f2942]"
+                          ? "border-primary bg-primary text-white"
+                          : "border-slate-300 bg-white hover:bg-surface text-primary"
                       }`}
                     >
                       {option}
@@ -434,7 +434,7 @@ export function DirectoryGrid({
                       <button
                         type="button"
                         onClick={() => setShowAllFood((prev) => !prev)}
-                        className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0f2942] transition-colors cursor-pointer"
+                        className="rounded-md border border-slate-300 bg-white hover:bg-surface px-4 py-2 text-xs sm:text-sm font-semibold text-primary transition-colors cursor-pointer"
                       >
                         {showAllFood
                           ? "Show less"
@@ -450,11 +450,11 @@ export function DirectoryGrid({
             <section
               id="places"
               aria-labelledby="places-heading"
-              className="mt-14 pt-12 border-t border-slate-200 scroll-mt-20"
+              className="mt-14 pt-12 border-t border-border scroll-mt-20"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <div>
-                  <h3 id="places-heading" className="text-xl sm:text-2xl font-bold text-[#0f2942]">
+                  <h3 id="places-heading" className="text-xl sm:text-2xl font-bold text-primary">
                     Places &amp; Shops
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
@@ -488,7 +488,7 @@ export function DirectoryGrid({
                       <button
                         type="button"
                         onClick={() => setShowAllPlaces((prev) => !prev)}
-                        className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0f2942] transition-colors cursor-pointer"
+                        className="rounded-md border border-slate-300 bg-white hover:bg-surface px-4 py-2 text-xs sm:text-sm font-semibold text-primary transition-colors cursor-pointer"
                       >
                         {showAllPlaces
                           ? "Show less"
@@ -504,10 +504,10 @@ export function DirectoryGrid({
             <section
               id="hotels"
               aria-labelledby="hotels-heading"
-              className="mt-14 pt-12 border-t border-slate-200 scroll-mt-20"
+              className="mt-14 pt-12 border-t border-border scroll-mt-20"
             >
               <div className="flex items-baseline justify-between gap-4">
-                <h3 id="hotels-heading" className="text-xl sm:text-2xl font-bold text-[#0f2942]">
+                <h3 id="hotels-heading" className="text-xl sm:text-2xl font-bold text-primary">
                   Hotels &amp; Stays
                 </h3>
                 <span className="text-xs font-medium text-slate-500 shrink-0">
@@ -537,7 +537,7 @@ export function DirectoryGrid({
                       <button
                         type="button"
                         onClick={() => setShowAllHotels((prev) => !prev)}
-                        className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0f2942] transition-colors cursor-pointer"
+                        className="rounded-md border border-slate-300 bg-white hover:bg-surface px-4 py-2 text-xs sm:text-sm font-semibold text-primary transition-colors cursor-pointer"
                       >
                         {showAllHotels
                           ? "Show less"

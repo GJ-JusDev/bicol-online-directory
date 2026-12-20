@@ -3,7 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { BICOL_PROVINCES, INITIAL_BICOL_PRODUCTS, type BicolProduct } from "@/data/products";
-import type { BicolProvinceInfo } from "@/data/provinces";
 import { usePasalubong } from "@/context/PasalubongContext";
 import { Navbar } from "@/components/Navbar";
 import { DemoListingsTicker } from "@/components/DemoListingsTicker";
@@ -13,26 +12,25 @@ import { ProvincesOverviewSection } from "@/components/ProvincesOverviewSection"
 import { CommunitySection } from "@/components/CommunitySection";
 import { Footer } from "@/components/Footer";
 import { ProductDetailModal } from "@/components/ProductDetailModal";
-import { ProvinceOverviewModal } from "@/components/ProvinceOverviewModal";
 import { ListBusinessModal } from "@/components/ListBusinessModal";
 import { Toast } from "@/components/Toast";
 
 export function BicolDirectoryApp() {
   const searchParams = useSearchParams();
   const initialProvinceParam = searchParams.get("province");
+  const initialQueryParam = searchParams.get("q") ?? "";
   const initialProvince =
     initialProvinceParam && (BICOL_PROVINCES as readonly string[]).includes(initialProvinceParam)
       ? initialProvinceParam
       : "All";
 
   const [products, setProducts] = useState<BicolProduct[]>(INITIAL_BICOL_PRODUCTS);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQueryParam);
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedProvince, setSelectedProvince] = useState(initialProvince);
   const { savedIds, toggleSave } = usePasalubong();
 
   const [detailProduct, setDetailProduct] = useState<BicolProduct | null>(null);
-  const [activeProvinceModal, setActiveProvinceModal] = useState<BicolProvinceInfo | null>(null);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
 
   const [toastMessage, setToastMessage] = useState("Action completed!");
@@ -89,7 +87,6 @@ export function BicolDirectoryApp() {
   const handleSelectProvinceAndScroll = useCallback(
     (provinceName: string) => {
       setSelectedProvince(provinceName);
-      setActiveProvinceModal(null);
       const grid = document.getElementById("directory-grid");
       grid?.scrollIntoView({ behavior: "smooth" });
       showToast(`Showing products from ${provinceName}`);
@@ -135,7 +132,7 @@ export function BicolDirectoryApp() {
           setActiveCategory("All");
           const grid = document.getElementById("directory-grid");
           grid?.scrollIntoView({ behavior: "smooth" });
-          showToast(`${item.label} (demo) — showing ${item.province} listings`);
+          showToast(`${item.label} (demo): showing ${item.province} listings`);
         }}
       />
 
@@ -165,7 +162,6 @@ export function BicolDirectoryApp() {
           setSelectedProvince("All");
           showToast("Showing all 6 Bicol provinces");
         }}
-        onOpenOverview={setActiveProvinceModal}
       />
 
       <CommunitySection />
@@ -177,13 +173,6 @@ export function BicolDirectoryApp() {
         isSaved={detailProduct ? savedIds.has(detailProduct.id) : false}
         onClose={() => setDetailProduct(null)}
         onToggleSave={handleToggleSave}
-      />
-
-      <ProvinceOverviewModal
-        provinceInfo={activeProvinceModal}
-        listingCount={activeProvinceModal ? (provinceCounts[activeProvinceModal.name] ?? 0) : 0}
-        onClose={() => setActiveProvinceModal(null)}
-        onViewListings={handleSelectProvinceAndScroll}
       />
 
       <ListBusinessModal

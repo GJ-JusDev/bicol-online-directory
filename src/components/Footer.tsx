@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { BICOL_PROVINCES } from "@/data/products";
@@ -11,7 +11,7 @@ export function Footer({ onSelectProvince }: FooterProps) {
   return (
     <footer
       id="provinces-section"
-      className="bg-[#022658] text-white border-t border-white/10"
+      className="mt-auto shrink-0 bg-shell text-white border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/15">
@@ -49,7 +49,7 @@ export function Footer({ onSelectProvince }: FooterProps) {
                   key={province}
                   type="button"
                   onClick={() => onSelectProvince(province)}
-                  className="rounded-md bg-white/10 hover:bg-[#EE7600] px-3 py-1.5 text-xs font-medium text-slate-100 hover:text-white transition-colors cursor-pointer"
+                  className="rounded-md bg-white/10 hover:bg-accent px-3 py-1.5 text-xs font-medium text-slate-100 hover:text-white transition-colors cursor-pointer"
                 >
                   {province}
                 </button>
@@ -86,7 +86,7 @@ export function Footer({ onSelectProvince }: FooterProps) {
             <div className="mt-4">
               <Link
                 href="/pre-register?role=business"
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#EE7600] hover:bg-[#d96b00] px-3.5 py-2 text-xs font-semibold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md bg-accent hover:bg-accent-hover px-3.5 py-2 text-xs font-semibold text-white transition-colors"
               >
                 <span>Partner or List With Us</span>
                 <span aria-hidden="true">→</span>

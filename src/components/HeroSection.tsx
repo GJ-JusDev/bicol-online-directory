@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -48,18 +48,18 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="bg-white border-b border-slate-200"
+      className="bg-white border-b border-border"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* LEFT COLUMN: Editorial Headline, Subtext, Search, Category Chips, Dual CTAs */}
           <div className="lg:col-span-7 text-left">
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f2942] leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-primary leading-[1.15]">
               Find Bicol&apos;s local shops, food, and crafts in one place.
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              Browse verified makers, delicacies, and services across all six provinces—no digging through old posts.
+              Browse verified makers, delicacies, and services across all six provinces without digging through old posts.
             </p>
 
             {/* Search Input Bar */}
@@ -68,7 +68,7 @@ export function HeroSection({
                 onSubmit={(e) => {
                   e.preventDefault();
                 }}
-                className="flex items-center rounded-lg border border-slate-300 bg-white p-1.5 focus-within:border-[#0f2942] focus-within:ring-2 focus-within:ring-[#0f2942]/15"
+                className="flex items-center rounded-lg border border-slate-300 bg-white p-1.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
               >
                 <label htmlFor="search-input" className="sr-only">
                   Search Bicol products, provinces, or makers
@@ -84,29 +84,33 @@ export function HeroSection({
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder="Search pili nuts, abaca, laing, Albay, Sorsogon, Paracale..."
-                  className="w-full min-w-0 bg-transparent py-2 px-2 text-sm sm:text-base text-[#0f2942] placeholder-slate-400 focus:outline-none"
+                  className="w-full min-w-0 bg-transparent py-2 px-2 text-sm sm:text-base text-primary placeholder-slate-400 focus:outline-none"
                 />
                 {searchQuery.trim().length > 0 && (
                   <button
                     type="button"
                     onClick={onClearSearch}
-                    className="rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-[#0f2942] hover:bg-slate-100 cursor-pointer shrink-0"
+                    className="rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-primary hover:bg-slate-100 cursor-pointer shrink-0"
                   >
                     Clear
                   </button>
                 )}
                 <button
                   type="submit"
-                  className="shrink-0 rounded-md bg-[#0f2942] hover:bg-[#193b5c] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
+                  className="shrink-0 rounded-md bg-primary hover:bg-primary-hover px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
                 >
                   Search
                 </button>
               </form>
             </search>
 
+            <p className="mt-2 text-xs font-medium text-red-600 leading-snug">
+              Note: This is for UI/UX design interface only. The search bar does not work yet because it has no connected search data.
+            </p>
+
             {/* Category Filter Chips (rounded-md, hairline borders) */}
             <div
-              className="mt-4 flex flex-wrap items-center gap-2"
+              className="mt-2.5 flex flex-wrap items-center gap-2"
               role="tablist"
               aria-label="Product Categories"
             >
@@ -115,10 +119,10 @@ export function HeroSection({
                 role="tab"
                 aria-selected={activeCategory === "All"}
                 onClick={() => onSelectCategory("All")}
-                className={`rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942] ${
+                className={`rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   activeCategory === "All"
-                    ? "bg-[#0f2942] text-white border-[#0f2942]"
-                    : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+                    ? "bg-primary text-white border-primary"
+                    : "bg-surface hover:bg-slate-100 text-slate-700 border-border"
                 }`}
               >
                 All Products
@@ -133,10 +137,10 @@ export function HeroSection({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onSelectCategory(category)}
-                    className={`rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f2942] ${
+                    className={`rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                       isActive
-                        ? "bg-[#0f2942] text-white border-[#0f2942]"
-                        : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+                        ? "bg-primary text-white border-primary"
+                        : "bg-surface hover:bg-slate-100 text-slate-700 border-border"
                     }`}
                   >
                     {category}
@@ -149,7 +153,7 @@ export function HeroSection({
             <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 href="/pre-register"
-                className="inline-flex items-center justify-center rounded-md bg-[#EE7600] hover:bg-[#d96b00] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                className="inline-flex items-center justify-center rounded-md bg-accent hover:bg-accent-hover px-5 py-2.5 text-sm font-semibold text-white transition-colors"
               >
                 Pre-Register Now
               </Link>
@@ -157,14 +161,14 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={onOpenSubmitModal}
-                  className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-surface px-5 py-2.5 text-sm font-semibold text-primary transition-colors cursor-pointer"
                 >
                   List Your Business
                 </button>
               ) : (
                 <a
                   href="#directory-grid"
-                  className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors"
+                  className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white hover:bg-surface px-5 py-2.5 text-sm font-semibold text-primary transition-colors"
                 >
                   Browse Directory
                 </a>
@@ -181,7 +185,7 @@ export function HeroSection({
               aria-roledescription="carousel"
               aria-label="Featured Bicol Products"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-slate-100">
                 {SHOWCASE_SLIDES.map((slide, idx) => {
                   const isActive = idx === currentSlideIndex;
                   const hasFailed = Boolean(failedSlides[slide.src]);
@@ -234,7 +238,7 @@ export function HeroSection({
                           aria-current={isActive ? "true" : undefined}
                           className={`h-1.5 rounded-sm transition-all cursor-pointer ${
                             isActive
-                              ? "w-5 bg-[#EE7600]"
+                              ? "w-5 bg-accent"
                               : "w-2 bg-slate-300 hover:bg-slate-400"
                           }`}
                         />
@@ -247,7 +251,7 @@ export function HeroSection({
                       type="button"
                       onClick={handlePrev}
                       aria-label="Previous photo"
-                      className="rounded-md border border-slate-200 bg-white hover:bg-slate-50 p-1.5 text-slate-600 hover:text-[#0f2942] transition-colors cursor-pointer"
+                      className="rounded-md border border-border bg-white hover:bg-surface p-1.5 text-slate-600 hover:text-primary transition-colors cursor-pointer"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -257,7 +261,7 @@ export function HeroSection({
                       type="button"
                       onClick={handleNext}
                       aria-label="Next photo"
-                      className="rounded-md border border-slate-200 bg-white hover:bg-slate-50 p-1.5 text-slate-600 hover:text-[#0f2942] transition-colors cursor-pointer"
+                      className="rounded-md border border-border bg-white hover:bg-surface p-1.5 text-slate-600 hover:text-primary transition-colors cursor-pointer"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />

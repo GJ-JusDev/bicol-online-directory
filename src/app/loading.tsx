@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 
@@ -21,15 +21,15 @@ export default function Loading() {
     <div
       role="status"
       aria-live="polite"
-      className="min-h-dvh bg-slate-50 flex flex-col"
+      className="min-h-dvh bg-surface flex flex-col"
     >
       {/* Top Progress Bar */}
-      <div className="fixed top-0 inset-x-0 z-50 h-0.5 bg-amber-500" aria-hidden="true" />
+      <div className="fixed top-0 inset-x-0 z-50 h-0.5 bg-accent" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14 flex-1">
         <div className="flex items-center gap-3 text-sm font-medium text-slate-600 mb-8">
           <span
-            className="h-4 w-4 rounded-full border-2 border-slate-300 border-t-[#0f2942] animate-spin"
+            className="h-4 w-4 rounded-full border-2 border-slate-300 border-t-primary animate-spin"
             aria-hidden="true"
           />
           <span>Loading...</span>
@@ -40,7 +40,7 @@ export default function Loading() {
           {[1, 2, 3, 4].map((slot) => (
             <div
               key={slot}
-              className="rounded-md bg-white border border-slate-200 overflow-hidden"
+              className="rounded-md bg-white border border-border overflow-hidden"
             >
               <div className="aspect-[4/3] w-full bg-slate-100" />
               <div className="p-4 space-y-2.5">

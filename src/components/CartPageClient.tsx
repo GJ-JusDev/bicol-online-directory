@@ -1,9 +1,10 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { formatPhp, useCart } from "@/context/CartContext";
+import { useAuthStatus } from "@/utils/authStatus";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Toast } from "@/components/Toast";
@@ -33,6 +34,7 @@ export function CartPageClient() {
   const [completedOrders, setCompletedOrders] = useState<CompletedOrder[]>([]);
   const [toastMessage, setToastMessage] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
+  const { isPreRegistered } = useAuthStatus();
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -46,6 +48,12 @@ export function CartPageClient() {
     : allStoreCarts;
 
   const handlePlaceStoreOrder = (storeSlug: string, storeName: string) => {
+    if (!isPreRegistered) {
+      const redirectTarget = `/cart?store=${encodeURIComponent(storeSlug)}`;
+      router.push(`/pre-register?redirect=${encodeURIComponent(redirectTarget)}&reason=order`);
+      return;
+    }
+
     const subtotal = getStoreSubtotal(storeSlug);
     const refId = `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
     clearStoreCart(storeSlug);
@@ -62,15 +70,15 @@ export function CartPageClient() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-surface">
       <Navbar mode="subpage" />
 
-      <main className="flex-1 w-full bg-slate-50 py-10 sm:py-14">
+      <main className="min-h-[calc(100vh-4rem)] w-full bg-surface/50 pt-6 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/#directory-grid"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0f2942] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary transition-colors"
             >
               <span aria-hidden="true">←</span>
               <span>Back to directory</span>
@@ -80,17 +88,17 @@ export function CartPageClient() {
               <button
                 type="button"
                 onClick={() => router.replace("/cart")}
-                className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-semibold text-[#0f2942] transition-colors cursor-pointer"
+                className="rounded-md border border-slate-300 bg-white hover:bg-surface px-3.5 py-2 text-xs font-semibold text-primary transition-colors cursor-pointer"
               >
                 Show all stores ({allStoreCarts.length})
               </button>
             )}
           </div>
 
-          <div className="pb-6 border-b border-slate-200 mb-6">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f2942]">
+          <div className="pb-6 border-b border-border mb-6">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
               {activeStoreFilter && visibleStoreCarts[0]
-                ? `${visibleStoreCarts[0].storeName} — Cart`
+                ? `${visibleStoreCarts[0].storeName}: Cart`
                 : "Your Cart"}
             </h1>
             <p className="mt-1 text-sm text-slate-600">
@@ -110,7 +118,7 @@ export function CartPageClient() {
                 >
                   <div>
                     <p className="text-xs font-semibold text-emerald-700">Order received</p>
-                    <h2 className="text-base font-bold text-[#0f2942] mt-0.5">
+                    <h2 className="text-base font-bold text-primary mt-0.5">
                       {order.storeName}
                     </h2>
                     <p className="text-xs text-slate-600 mt-1">
@@ -119,7 +127,7 @@ export function CartPageClient() {
                   </div>
                   <Link
                     href={`/stores/${order.storeSlug}`}
-                    className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-semibold text-[#0f2942] shrink-0"
+                    className="rounded-md border border-slate-300 bg-white hover:bg-surface px-3.5 py-2 text-xs font-semibold text-primary shrink-0"
                   >
                     Back to store
                   </Link>
@@ -130,12 +138,12 @@ export function CartPageClient() {
 
           {/* Store-Grouped Cart Sections */}
           {!isHydrated ? (
-            <div className="rounded-md bg-white border border-slate-200 p-8 text-center text-sm text-slate-500">
+            <div className="rounded-md bg-white border border-border p-8 text-center text-sm text-slate-500">
               Loading cart...
             </div>
           ) : visibleStoreCarts.length === 0 ? (
-            <div className="rounded-md bg-white border border-slate-200 p-10 text-center">
-              <h2 className="text-lg font-bold text-[#0f2942]">
+            <div className="rounded-md bg-white border border-border p-10 text-center">
+              <h2 className="text-lg font-bold text-primary">
                 {activeStoreFilter
                   ? "No items in this store's cart"
                   : "Your cart is empty"}
@@ -148,7 +156,7 @@ export function CartPageClient() {
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/#directory-grid"
-                  className="rounded-md bg-[#0f2942] hover:bg-[#193b5c] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                  className="rounded-md bg-primary hover:bg-primary-hover px-5 py-2.5 text-sm font-semibold text-white transition-colors"
                 >
                   Browse Directory
                 </Link>
@@ -156,7 +164,7 @@ export function CartPageClient() {
                   <button
                     type="button"
                     onClick={() => router.replace("/cart")}
-                    className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-5 py-2.5 text-sm font-semibold text-[#0f2942] transition-colors cursor-pointer"
+                    className="rounded-md border border-slate-300 bg-white hover:bg-surface px-5 py-2.5 text-sm font-semibold text-primary transition-colors cursor-pointer"
                   >
                     Show all stores ({allStoreCarts.length})
                   </button>
@@ -175,16 +183,16 @@ export function CartPageClient() {
                     key={storeCart.storeSlug}
                     aria-labelledby={`cart-store-${storeCart.storeSlug}`}
                     className={`rounded-md bg-white border p-6 ${
-                      isFocusedCheckout ? "border-[#EE7600]" : "border-slate-200"
+                      isFocusedCheckout ? "border-accent" : "border-border"
                     }`}
                   >
                     {/* Store Header */}
-                    <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-border">
                       <div>
                         <Link
                           href={`/stores/${storeCart.storeSlug}`}
                           id={`cart-store-${storeCart.storeSlug}`}
-                          className="text-lg font-bold text-[#0f2942] hover:text-[#EE7600] transition-colors"
+                          className="text-lg font-bold text-primary hover:text-accent transition-colors"
                         >
                           {storeCart.storeName}
                         </Link>
@@ -195,7 +203,7 @@ export function CartPageClient() {
 
                       <Link
                         href={`/stores/${storeCart.storeSlug}`}
-                        className="text-xs font-semibold text-slate-600 hover:text-[#0f2942] underline underline-offset-2"
+                        className="text-xs font-semibold text-slate-600 hover:text-primary underline underline-offset-2"
                       >
                         Add more items
                       </Link>
@@ -209,7 +217,7 @@ export function CartPageClient() {
                           className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div className="min-w-0">
-                            <p className="text-sm font-bold text-[#0f2942]">{item.name}</p>
+                            <p className="text-sm font-bold text-primary">{item.name}</p>
                             <p className="text-xs text-slate-500 mt-0.5">
                               {item.priceLabel}
                               {item.unitPrice > 0
@@ -226,11 +234,11 @@ export function CartPageClient() {
                                   updateQuantity(storeCart.storeSlug, item.productId, -1)
                                 }
                                 aria-label={`Decrease quantity of ${item.name}`}
-                                className="px-2.5 py-1.5 text-xs font-bold text-[#0f2942] hover:bg-slate-100 cursor-pointer"
+                                className="px-2.5 py-1.5 text-xs font-bold text-primary hover:bg-slate-100 cursor-pointer"
                               >
                                 −
                               </button>
-                              <span className="px-2.5 text-xs font-semibold text-[#0f2942]">
+                              <span className="px-2.5 text-xs font-semibold text-primary">
                                 {item.quantity}
                               </span>
                               <button
@@ -239,7 +247,7 @@ export function CartPageClient() {
                                   updateQuantity(storeCart.storeSlug, item.productId, 1)
                                 }
                                 aria-label={`Increase quantity of ${item.name}`}
-                                className="px-2.5 py-1.5 text-xs font-bold text-[#0f2942] hover:bg-slate-100 cursor-pointer"
+                                className="px-2.5 py-1.5 text-xs font-bold text-primary hover:bg-slate-100 cursor-pointer"
                               >
                                 +
                               </button>
@@ -258,10 +266,10 @@ export function CartPageClient() {
                     </div>
 
                     {/* Store Footer: Subtotal + Per-Store Order Action */}
-                    <div className="pt-4 mt-2 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="pt-4 mt-2 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <span className="text-xs font-medium text-slate-500">Store subtotal</span>
-                        <p className="text-lg font-extrabold text-[#0f2942]">
+                        <p className="text-lg font-extrabold text-primary">
                           {formatPhp(subtotal)}
                         </p>
                       </div>
@@ -270,7 +278,7 @@ export function CartPageClient() {
                         <button
                           type="button"
                           onClick={() => clearStoreCart(storeCart.storeSlug)}
-                          className="rounded-md border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 cursor-pointer"
+                          className="rounded-md border border-slate-300 bg-white hover:bg-surface px-3.5 py-2 text-xs font-semibold text-slate-700 cursor-pointer"
                         >
                           Clear
                         </button>
@@ -279,7 +287,7 @@ export function CartPageClient() {
                           onClick={() =>
                             handlePlaceStoreOrder(storeCart.storeSlug, storeCart.storeName)
                           }
-                          className="rounded-md bg-amber-500 hover:bg-amber-600 px-5 py-2 text-sm font-semibold text-white transition-colors cursor-pointer"
+                          className="rounded-md bg-accent hover:bg-accent-hover px-5 py-2 text-sm font-semibold text-white transition-colors cursor-pointer"
                         >
                           Place Order
                         </button>

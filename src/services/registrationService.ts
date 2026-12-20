@@ -5,6 +5,7 @@ import {
   type PreRegistrationPayload,
   type RegistrationConfirmation,
 } from "@/data/registration";
+import { setPreRegisteredStatus } from "@/utils/authStatus";
 
 const STORAGE_KEY = "bicol_directory_pre_registrations";
 
@@ -71,7 +72,7 @@ export async function submitPreRegistration(
     confirmation = {
       referenceId,
       role: "business",
-      roleLabel: "Business Owner — Pending Permit Verification",
+      roleLabel: "Business Owner (Pending Permit Verification)",
       accountPlan: payload.accountPlan,
       submittedAt,
       applicantName: payload.ownerName,
@@ -105,6 +106,12 @@ export async function submitPreRegistration(
         STORAGE_KEY,
         JSON.stringify([confirmation, ...existing])
       );
+      setPreRegisteredStatus({
+        name: confirmation.applicantName,
+        email: confirmation.email,
+        province: confirmation.province,
+        role: confirmation.role,
+      });
     } catch {
       // Ignore storage quota/private mode errors so submission still succeeds
     }
