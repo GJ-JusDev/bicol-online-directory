@@ -85,7 +85,7 @@ export function PermitUploader({
 
   return (
     <div
-      className={`rounded-md border p-4 transition-colors ${
+      className={`rounded-md border p-3.5 transition-colors ${
         error
           ? "border-red-400 bg-red-50/50"
           : isRecommended
@@ -93,7 +93,7 @@ export function PermitUploader({
           : "border-border bg-white"
       }`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
         <div>
           <label htmlFor={inputId} className="text-sm font-semibold text-primary block">
             {doc.title}
@@ -135,7 +135,7 @@ export function PermitUploader({
           }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          className={`rounded-md border border-dashed p-4 text-center transition-colors ${
+          className={`rounded-md border border-dashed p-3.5 text-center transition-colors ${
             isDragging
               ? "border-accent bg-surface"
               : "border-slate-300 hover:border-slate-400 bg-surface/70"

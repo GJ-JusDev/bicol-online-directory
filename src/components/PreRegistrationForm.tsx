@@ -533,7 +533,7 @@ export function PreRegistrationForm({
   }
 
   return (
-    <section className="rounded-md bg-white border border-border p-6 sm:p-8">
+    <section className="rounded-md bg-white border border-border p-5 sm:p-6">
       {/* Header */}
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
@@ -579,10 +579,16 @@ export function PreRegistrationForm({
       </div>
 
       {/* Form */}
-      <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+      <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-5">
         {role === "customer" ? (
-          <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Column: Account Information */}
+            <fieldset className="lg:col-span-6 space-y-4 rounded-md border border-border p-4 sm:p-5">
+              <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                1. Account Information
+              </legend>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="cust-first-name" className="block text-xs font-semibold text-primary mb-1.5">
                   First Name *
@@ -690,8 +696,15 @@ export function PreRegistrationForm({
               onPasswordBlur={() => setFieldError("custPassword", validatePassword(custPassword))}
               onConfirmBlur={() => setFieldError("custConfirm", validateConfirmPassword(custPassword, custConfirm))}
             />
+            </fieldset>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Right Column: Location & Interests */}
+            <fieldset className="lg:col-span-6 space-y-4 rounded-md border border-border p-4 sm:p-5">
+              <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                2. Location &amp; Interests
+              </legend>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="cust-province" className="block text-xs font-semibold text-primary mb-1.5">
                   Home Province *
@@ -752,10 +765,13 @@ export function PreRegistrationForm({
                 })}
               </div>
             </div>
-          </>
+            </fieldset>
+          </div>
         ) : (
-          <>
-            {/* Business Owner Account Credentials */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Half: Account Credentials, Business Details & Plan */}
+            <div className="lg:col-span-6 space-y-5">
+              {/* Business Owner Account Credentials */}
             <fieldset className="space-y-4 rounded-md border border-border p-4 sm:p-5">
               <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                 1. Account Credentials
@@ -1059,44 +1075,49 @@ export function PreRegistrationForm({
               </div>
             </fieldset>
 
-            {/* Philippine Business Permit Verification */}
-            <fieldset className="space-y-4 rounded-md border border-border p-4 sm:p-5">
-              <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-                4. Business Permit Uploads
-              </legend>
+            </div>
 
-              <div className="space-y-3.5">
-                {PERMIT_DOCUMENTS.map((doc) => (
-                  <PermitUploader
-                    key={doc.key}
-                    doc={doc}
-                    file={permits[doc.key] ?? null}
-                    error={errors[`permit_${doc.key}`]}
-                    isRecommended={doc.key === "fdaSanitary" && selectedBusinessKind.recommendsFdaSanitary}
-                    onFileChange={(file, validationError) => {
-                      if (validationError) {
-                        setFieldError(`permit_${doc.key}`, validationError);
-                        return;
-                      }
-                      clearFieldError(`permit_${doc.key}`);
-                      setPermits((prev) => {
-                        const next = { ...prev };
-                        if (file) {
-                          next[doc.key] = file;
-                        } else {
-                          delete next[doc.key];
+            {/* Right Half: Business Permit Uploads */}
+            <div className="lg:col-span-6">
+              {/* Philippine Business Permit Verification */}
+              <fieldset className="space-y-3 rounded-md border border-border p-4 sm:p-5">
+                <legend className="px-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  4. Business Permit Uploads
+                </legend>
+
+                <div className="space-y-3">
+                  {PERMIT_DOCUMENTS.map((doc) => (
+                    <PermitUploader
+                      key={doc.key}
+                      doc={doc}
+                      file={permits[doc.key] ?? null}
+                      error={errors[`permit_${doc.key}`]}
+                      isRecommended={doc.key === "fdaSanitary" && selectedBusinessKind.recommendsFdaSanitary}
+                      onFileChange={(file, validationError) => {
+                        if (validationError) {
+                          setFieldError(`permit_${doc.key}`, validationError);
+                          return;
                         }
-                        return next;
-                      });
-                    }}
-                  />
-                ))}
-              </div>
-            </fieldset>
-          </>
+                        clearFieldError(`permit_${doc.key}`);
+                        setPermits((prev) => {
+                          const next = { ...prev };
+                          if (file) {
+                            next[doc.key] = file;
+                          } else {
+                            delete next[doc.key];
+                          }
+                          return next;
+                        });
+                      }}
+                    />
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          </div>
         )}
 
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border">
+        <div className="border-t border-border pt-4 mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <p className="text-xs text-slate-500">
             By submitting, you agree to our Bicol directory verification and privacy terms.
           </p>

@@ -51,9 +51,9 @@ export function PreRegisterShell() {
     <div className="min-h-dvh flex flex-col bg-surface">
       <Navbar mode="subpage" />
 
-      <main className="flex-1 w-full bg-surface py-10 sm:py-14">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="mb-5">
+      <main className="flex-1 w-full bg-surface pt-4 pb-12">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-4">
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary transition-colors"
