@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { BICOL_PROVINCES, INITIAL_BICOL_PRODUCTS, type BicolProduct } from "@/data/products";
 import type { BicolProvinceInfo } from "@/data/provinces";
+import { usePasalubong } from "@/context/PasalubongContext";
 import { Navbar } from "@/components/Navbar";
 import { DemoListingsTicker } from "@/components/DemoListingsTicker";
 import { HeroSection } from "@/components/HeroSection";
@@ -13,7 +14,6 @@ import { CommunitySection } from "@/components/CommunitySection";
 import { Footer } from "@/components/Footer";
 import { ProductDetailModal } from "@/components/ProductDetailModal";
 import { ProvinceOverviewModal } from "@/components/ProvinceOverviewModal";
-import { PasalubongListModal } from "@/components/PasalubongListModal";
 import { ListBusinessModal } from "@/components/ListBusinessModal";
 import { Toast } from "@/components/Toast";
 
@@ -29,11 +29,10 @@ export function BicolDirectoryApp() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedProvince, setSelectedProvince] = useState(initialProvince);
-  const [savedIds, setSavedIds] = useState<Set<number>>(() => new Set());
+  const { savedIds, toggleSave } = usePasalubong();
 
   const [detailProduct, setDetailProduct] = useState<BicolProduct | null>(null);
   const [activeProvinceModal, setActiveProvinceModal] = useState<BicolProvinceInfo | null>(null);
-  const [isSavedModalOpen, setIsSavedModalOpen] = useState(false);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
 
   const [toastMessage, setToastMessage] = useState("Action completed!");
@@ -51,35 +50,6 @@ export function BicolDirectoryApp() {
     }, 2600);
   }, []);
 
-  const copyToClipboard = useCallback(
-    async (text: string, successMessage: string) => {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          showToast(successMessage);
-          return;
-        }
-      } catch {
-        // Fallback below
-      }
-
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.position = "fixed";
-      textArea.style.left = "-9999px";
-      document.body.appendChild(textArea);
-      textArea.select();
-      try {
-        document.execCommand("copy");
-        showToast(successMessage);
-      } catch {
-        showToast("Copied!");
-      }
-      document.body.removeChild(textArea);
-    },
-    [showToast]
-  );
-
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return products.filter((item) => {
@@ -92,16 +62,12 @@ export function BicolDirectoryApp() {
         item.category.toLowerCase().includes(query) ||
         item.description.toLowerCase().includes(query) ||
         item.maker.toLowerCase().includes(query) ||
+        item.bestSeller.name.toLowerCase().includes(query) ||
         (item.address ? item.address.toLowerCase().includes(query) : false);
 
       return matchesCategory && matchesProvince && matchesSearch;
     });
   }, [products, activeCategory, selectedProvince, searchQuery]);
-
-  const savedProducts = useMemo(
-    () => products.filter((p) => savedIds.has(p.id)),
-    [products, savedIds]
-  );
 
   const provinceCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -136,49 +102,15 @@ export function BicolDirectoryApp() {
       const product = products.find((p) => p.id === productId);
       if (!product) return;
 
-      setSavedIds((prev) => {
-        const next = new Set(prev);
-        if (next.has(productId)) {
-          next.delete(productId);
-          showToast(`Removed "${product.name}" from list`);
-        } else {
-          next.add(productId);
-          showToast(`Saved "${product.name}" to Pasalubong List`);
-        }
-        return next;
-      });
-    },
-    [products, showToast]
-  );
-
-  const handleRemoveFromSaved = useCallback(
-    (productId: number) => {
-      const product = products.find((p) => p.id === productId);
-      setSavedIds((prev) => {
-        const next = new Set(prev);
-        next.delete(productId);
-        return next;
-      });
-      if (product) {
+      const added = toggleSave(productId);
+      if (added) {
+        showToast(`Saved "${product.name}" to Pasalubong List`);
+      } else {
         showToast(`Removed "${product.name}" from list`);
       }
     },
-    [products, showToast]
+    [products, toggleSave, showToast]
   );
-
-  const handleCopyPasalubongList = useCallback(() => {
-    if (savedProducts.length === 0) {
-      showToast("Save at least one product first!");
-      return;
-    }
-    const lines = [
-      "My Bicol Online Directory & Marketplace Pasalubong List:",
-      ...savedProducts.map(
-        (item) => `• ${item.name} (${item.province}) — ${item.price ?? item.category}`
-      ),
-    ];
-    void copyToClipboard(lines.join("\n"), "Pasalubong list copied!");
-  }, [savedProducts, copyToClipboard, showToast]);
 
   const handleAddProduct = useCallback(
     (newProduct: BicolProduct) => {
@@ -193,9 +125,7 @@ export function BicolDirectoryApp() {
   return (
     <div className="min-h-dvh flex flex-col">
       <Navbar
-        savedCount={savedIds.size}
         onResetFilters={handleResetFilters}
-        onOpenSavedModal={() => setIsSavedModalOpen(true)}
         onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
       />
 
@@ -224,7 +154,6 @@ export function BicolDirectoryApp() {
         savedIds={savedIds}
         onProvinceChange={setSelectedProvince}
         onToggleSave={handleToggleSave}
-        onOpenDetails={setDetailProduct}
         onResetFilters={handleResetFilters}
       />
 
@@ -255,14 +184,6 @@ export function BicolDirectoryApp() {
         listingCount={activeProvinceModal ? (provinceCounts[activeProvinceModal.name] ?? 0) : 0}
         onClose={() => setActiveProvinceModal(null)}
         onViewListings={handleSelectProvinceAndScroll}
-      />
-
-      <PasalubongListModal
-        isOpen={isSavedModalOpen}
-        savedProducts={savedProducts}
-        onClose={() => setIsSavedModalOpen(false)}
-        onRemoveItem={handleRemoveFromSaved}
-        onCopyList={handleCopyPasalubongList}
       />
 
       <ListBusinessModal

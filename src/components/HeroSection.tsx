@@ -23,6 +23,7 @@ export function HeroSection({
 }: HeroSectionProps) {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
 
   const total = SHOWCASE_SLIDES.length;
 
@@ -181,17 +182,37 @@ export function HeroSection({
               aria-label="Featured Bicol Products"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
-                {SHOWCASE_SLIDES.map((slide, idx) => (
-                  <img
-                    key={slide.src}
-                    src={slide.src}
-                    alt={slide.alt}
-                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
-                      idx === currentSlideIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-                    }`}
-                    aria-hidden={idx !== currentSlideIndex}
-                  />
-                ))}
+                {SHOWCASE_SLIDES.map((slide, idx) => {
+                  const isActive = idx === currentSlideIndex;
+                  const hasFailed = Boolean(failedSlides[slide.src]);
+                  if (hasFailed) {
+                    return (
+                      <div
+                        key={slide.src}
+                        className={`absolute inset-0 h-full w-full bg-slate-100 transition-opacity duration-500 ${
+                          isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+                        }`}
+                        aria-hidden={!isActive}
+                      />
+                    );
+                  }
+                  return (
+                    <img
+                      key={slide.src}
+                      src={slide.src}
+                      alt={slide.alt}
+                      width={800}
+                      height={600}
+                      onError={() =>
+                        setFailedSlides((prev) => ({ ...prev, [slide.src]: true }))
+                      }
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+                        isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+                      }`}
+                      aria-hidden={!isActive}
+                    />
+                  );
+                })}
               </div>
 
               {/* Subtle Carousel Controls Directly Below */}

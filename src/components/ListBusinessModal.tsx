@@ -5,6 +5,7 @@ import {
   BICOL_PROVINCES,
   CATEGORY_ICON_MAP,
   PRODUCT_CATEGORIES,
+  slugifyStoreName,
   type BicolProduct,
   type BicolProvince,
   type ProductCategory,
@@ -37,8 +38,10 @@ export function ListBusinessModal({
     const trimmedDesc = description.trim();
     if (!trimmedName || !trimmedPrice || !trimmedMaker || !trimmedDesc) return;
 
+    const id = Date.now();
     const newProduct: BicolProduct = {
-      id: Date.now(),
+      id,
+      slug: `${slugifyStoreName(trimmedName) || "store"}-${id}`,
       name: trimmedName,
       province,
       category,
@@ -49,6 +52,19 @@ export function ListBusinessModal({
       maker: trimmedMaker,
       whereToBuy: `${province} Local Trade Centers & Direct Maker`,
       description: trimmedDesc,
+      bestSeller: {
+        name: trimmedName,
+        price: trimmedPrice,
+      },
+      catalog: [
+        {
+          id: `${id}-1`,
+          name: trimmedName,
+          price: trimmedPrice,
+          description: trimmedDesc,
+          isBestSeller: true,
+        },
+      ],
     };
 
     onAddProduct(newProduct);

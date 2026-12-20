@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
+import { CartProvider } from "@/context/CartContext";
+import { PasalubongProvider } from "@/context/PasalubongContext";
+import { RouteProgressBar } from "@/components/RouteProgressBar";
 import "./globals.css";
 
 const inter = Inter({
@@ -21,20 +25,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-dvh flex flex-col text-slate-900 font-sans antialiased selection:bg-[#FBE6BF] selection:text-[#022658]">
-        {/* Fixed Mayon Volcano Landscape Backdrop */}
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 -z-20 bg-cover bg-top bg-no-repeat"
-          style={{ backgroundImage: "url('/images/mayon-bg.jpg')" }}
-        />
-        {/* Subtle Readability Layer */}
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 -z-10 bg-gradient-to-b from-[#022658]/15 via-transparent to-[#022658]/25 pointer-events-none"
-        />
-        {children}
+    <html lang="en" className={`${inter.variable} h-full bg-slate-50 antialiased`}>
+      <body className="min-h-dvh flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#FBE6BF] selection:text-[#022658]">
+        <CartProvider>
+          <PasalubongProvider>
+            <Suspense fallback={null}>
+              <RouteProgressBar />
+            </Suspense>
+            {children}
+          </PasalubongProvider>
+        </CartProvider>
       </body>
     </html>
   );
